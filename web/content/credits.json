@@ -1,0 +1,53 @@
+[
+  {
+    "id": "sumber-teks",
+    "title": "Sumber teks",
+    "items": [
+      "Proposal Proyek Kelompok 2 (Acara Agama Hindu Kaharingan)",
+      "Penjelasan Diorama, dokumen tim",
+      "Iban & Elfrida, 2017, Arsitektur Religi Pesta Tiwah, ATRIUM 3(2):101-112",
+      "Anjani, 2020, Fungsi Tari Manganjan, JOGED 16(2):176-187",
+      "Ningrum & Soebijantoro, 2023, Makna Simbolik Tiwah, Agastya 13(1):90-99, DOI 10.25273/ajsp.v13i1.14959",
+      "Agusvina, Mujiyono & Sihung, 2025, Tiwah Samba Danum, Satya-Sastraharing 9(1):165-174, DOI 10.33363/satya-sastraharing.v9i1.1342",
+      "Etika, 2018, Death as Freedom of the Spirit, 2(1), nama jurnal belum diketahui",
+      "Bonxy dkk., 2018, Upacara Adat Tiwah, 22(2):207, nama jurnal belum diketahui",
+      "Yoppie, t.t., Pali dalam Ritual Tiwah Perspektif Panaturan",
+      "Majelis Besar Agama Hindu Kaharingan, 2018, Panaturan: Kitab Suci Agama Hindu Kaharingan, Palangka Raya: MBAHK Pusat",
+      "Arsyad, 2019, Media Pembelajaran (Edisi Revisi), Jakarta: Rajawali Pers",
+      "Dyson & Asharini, 1981, Tiwah: Upacara Kematian pada Masyarakat Dayak Ngaju di Kalimantan Tengah, Jakarta: Proyek Media Kebudayaan, Direktorat Jenderal Kebudayaan, Departemen Pendidikan dan Kebudayaan RI",
+      "Riwut, 2007, Kalimantan Membangun, Alam dan Kebudayaan, Yogyakarta: NR Publishing",
+      "Schärer, 1963, Ngaju Religion: The Conception of God among a South Borneo People, The Hague: Martinus Nijhoff",
+      "Schiller, 1997, Small Sacrifices: Religious Change and Cultural Identity among the Ngaju of Indonesia, New York: Oxford University Press",
+      "Smaldino, Lowther & Mims, 2019, Instructional Technology and Media for Learning (12th ed.), New York: Pearson",
+      "Usop, 1978, Pasang Surut Kebudayaan Dayak: Kajian tentang Kaharingan dan Upacara Tiwah, Palangka Raya: Lembaga Bahasa dan Seni Budaya Universitas Palangka Raya"
+    ]
+  },
+  {
+    "id": "referensi-visual",
+    "title": "Referensi visual pemodelan",
+    "items": [
+      "92 foto referensi; daftar sumber di references/SUMBER_GAMBAR.csv",
+      "Sapundu Rahu Nyampang, foto: Carlos Iban & Tuti Elfrida (2017), Wikimedia Commons, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sapundu_Rahu_Nyampang.jpg"
+    ]
+  },
+  {
+    "id": "perangkat-lunak",
+    "title": "Perangkat lunak",
+    "items": [
+      "Blender 5.3.1 (GPL)",
+      "model-viewer 4.4.0 (Apache-2.0)"
+    ]
+  },
+  {
+    "id": "tim",
+    "title": "Tim",
+    "items": [
+      "Kelompok 2, IAHN Tampung Penyang Palangka Raya",
+      "Resa Aulia: Koordinator & Riset Literatur",
+      "Dicky Saputra: Pengembang Sistem Interaktif & Desain Diorama",
+      "Sakarias Nahak: Kurator Dokumentasi Visual",
+      "Rini: Naskah Narasi & Evaluasi Media",
+      "Dosen pengampu: Kunti Ayu Vedanti, S.Fil.H., M.Ag."
+    ]
+  }
+]

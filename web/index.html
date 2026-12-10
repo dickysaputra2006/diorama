@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diorama Digital 3D Upacara Tiwah</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./vendor/model-viewer.min.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Diorama Digital Upacara Tiwah</h1>
+    <p class="hint">Geser untuk memutar, gulir untuk memperbesar, klik titik untuk membaca.</p>
+    <p class="hint"><span class="hint__pc">WASD gerak · Q/E putar</span><span class="hint__hp">tombol panah</span></p>
+  </header>
+
+  <nav id="stage-nav" class="stage-nav" aria-label="Tahapan ritual"></nav>
+
+  <main class="stage">
+    <model-viewer
+      id="viewer"
+      class="viewer"
+      src="./models/diorama_tiwah.glb"
+      alt="Diorama arena upacara Tiwah: Sandung, Sapundu, Sangkaraya, dan Balai."
+      camera-controls
+      shadow-intensity="1"
+      interpolation-decay="150"
+      camera-target="-4m 1.5m -5m"
+      camera-orbit="30deg 72deg 34m"
+      min-camera-orbit="auto auto 16m"
+      max-camera-orbit="auto 88deg auto"></model-viewer>
+
+    <p id="status" class="status" role="status">Memuat model…</p>
+  </main>
+
+  <dialog id="panel" class="panel" aria-labelledby="panel-title">
+    <div class="panel__inner">
+      <h2 id="panel-title" class="panel__title"></h2>
+      <div id="panel-body" class="panel__body"></div>
+      <form method="dialog" class="panel__actions">
+        <button class="panel__close" type="submit">Tutup</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

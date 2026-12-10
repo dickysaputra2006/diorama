@@ -1,0 +1,101 @@
+[
+  {
+    "id": "pendahuluan",
+    "order": 0,
+    "label": "Pendahuluan",
+    "title": "Pendahuluan",
+    "points": [
+      "Upacara Tiwah. Kitab Panaturan Pasal 32 ayat 2 menyatakan bahwa Tiwah merupakan jalan atau tata cara mereka kembali dan datang menyatu kepada-Nya (Tuhan) (Jete ampin jalan ewen te buli haluli manalih IE). Jalan untuk pulang kembali kepada Ranying Hatalla yaitu dengan melaksanakan Upacara Tiwah. Tentang Tiwah yang menjadi tanggung jawab manusia, kitab Panaturan Pasal 33 ayat 5 (Tim, 2003: 132) menyatakan: Tiwah Suntu intu Lewu Bukit Batu Nindan Tarung tuh ilalus, tete suntu akan Raja Bunu, awie Ie immuhun akan Pantai Danum Kalunen, tuntang jetuh handak keadapi jeha ije badehen palus katatahie huang pambalum ulun kalunen, ampin jalae ie buli hinje Ranying Hattala mahurui jalae ie tesek-dumah. Terjemahan: Tiwah Suntu di Lewu Bukit Batu Nindan Tarung dilaksanakan, yaitu untuk menjadi contoh bagi Raja Bunu, karena ia akan diturunkan ke pantai Danum Kalunen, dan Tiwah Suntu ini tetap dipelihara untuk selama-lamanya dalam kehidupan manusia, tentang bagaimana tata cara mereka kembali menyatu pada Ranying Hattala, yaitu sebagaimana ia lahir dan hidup di dunia ini.",
+      "Liau. Kata Liau berasal dari bahasa Sangiang yang artinya arwah atau almarhum. Menurut para Basir atau balian Hindu Kaharingan Dayak Ngaju, kata Liau artinya arwah, almarhum, atau dalam bahasa Hindu disebut Pitara. Dalam Panaturan (MB-AHK, 2003: 229 dan 232) Pasal 43 tentang Ucapan Nantilang Liau, ayat 2, dinyatakan liau awing junjun helu yang artinya para arwah yang telah lama kembali terdahulu.",
+      "Lewu Tatau. Lewu Tatau adalah alam keabadian yang damai dan mulia dalam kepercayaan Hindu Kaharingan (Dayak Ngaju) sebagai tujuan akhir liau (roh/arwah leluhur) yang telah disempurnakan melalui ritual Tiwah, sekaligus melambangkan penyempurnaan status spiritual leluhur, ketenangan keluarga, serta keseimbangan antara penghormatan leluhur dan doa keselamatan (Balaku Untung) bagi yang hidup (Pasal 59 Liau Haring Kaharingan Lumpat Lewu Tatau)."
+    ],
+    "hotspots": [],
+    "cameraOrbit": "30deg 72deg 34m",
+    "cameraTarget": "-4m 1.5m -5m",
+    "status": "draft"
+  },
+  {
+    "id": "persiapan-baramu",
+    "order": 1,
+    "label": "1",
+    "title": "Persiapan & Baramu",
+    "summary": "Musyawarah keluarga bersama pemimpin adat (Basir/Mantir), penentuan waktu pelaksanaan serta jumlah leluhur yang ditiwahkan, penyiapan perlengkapan dan hewan kurban, serta pendirian balai/tenda pendukung.",
+    "filosofi": "Menegaskan tanggung jawab bakti anak-cucu kepada leluhur, musyawarah mufakat, serta semangat gotong royong (handep hapakat) keluarga dan warga sejak awal.",
+    "hotspots": ["balai-upacara", "basir"],
+    "cameraOrbit": "25deg 70deg 26m",
+    "cameraTarget": "-11m 0.3m 2m",
+    "status": "draft"
+  },
+  {
+    "id": "pembukaan-mauluh-gandang",
+    "order": 2,
+    "label": "2",
+    "title": "Pembukaan (Mauluh Gandang) & Penyambutan",
+    "summary": "Pembukaan resmi rangkaian ritual melalui bunyi/iringan adat (Mauluh Gandang), penyambutan keluarga besar dan tamu undangan, serta penghormatan awal/pemanggilan kehadiran spiritual.",
+    "filosofi": "Menandai peralihan dari ruang keseharian ke suasana sakral sekaligus mempererat tali persaudaraan dan keterbukaan tuan rumah terhadap masyarakat luas.",
+    "hotspots": ["garantung"],
+    "cameraOrbit": "45deg 70deg 18m",
+    "cameraTarget": "-7m 0.3m 2m",
+    "status": "draft"
+  },
+  {
+    "id": "sarana-sakral",
+    "order": 3,
+    "label": "3",
+    "title": "Penyiapan Sarana Sakral (Sangkaraya & Sapundu)",
+    "summary": "Penyiapan dan pemasangan Sangkaraya sebagai struktur/tiang suci berhias serta penegakan tiang patung Sapundu yang berfungsi sebagai tempat mengikat hewan kurban.",
+    "filosofi": "Mencerminkan tatanan kosmos, kesucian ruang ritual, serta peran Sapundu sebagai penanda spiritual dan penghubung simbolis dalam mengantarkan roh (liau) menuju alam keabadian.",
+    "hotspots": ["sangkai-raya", "sapundu"],
+    "cameraOrbit": "22deg 72deg 28m",
+    "cameraTarget": "-1m 0.3m -5m",
+    "status": "draft"
+  },
+  {
+    "id": "pengangkatan-tulang",
+    "order": 4,
+    "label": "4",
+    "title": "Pengangkatan & Pembersihan Tulang",
+    "summary": "Pengangkatan sisa tulang belulang leluhur dari makam/kuburan lama, lalu membersihkannya secara ritual sebelum diproses ke tahap berikutnya.",
+    "filosofi": "Melambangkan penyucian lahir-batin dan penghormatan terakhir terhadap raga/jejak leluhur agar tidak lagi terikat oleh keterbatasan duniawi sebelum roh disempurnakan.",
+    "hotspots": ["wadah-tulang"],
+    "cameraOrbit": "-20deg 83deg 16m",
+    "cameraTarget": "-8.2m 0.6m 2.3m",
+    "status": "draft"
+  },
+  {
+    "id": "manganjan-tabuh",
+    "order": 5,
+    "label": "5",
+    "title": "Tari Manganjan & Prosesi Hewan Kurban (Tabuh)",
+    "summary": "Tarian sakral Manganjan yang dilakukan keluarga dan warga mengelilingi Sangkaraya serta Sapundu, dilanjutkan dengan prosesi pengorbanan hewan kurban (tabuh, seperti kerbau, sapi, atau babi) yang diikat pada Sapundu.",
+    "filosofi": "Manganjan menjadi wujud sukacita, kebersamaan, dan penghormatan spiritual; sementara tabuh melambangkan keikhlasan berkorban, penyucian, dan bekal simbolis bagi perjalanan roh (liau).",
+    "hotspots": ["manganjan", "hewan-kurban"],
+    "cameraOrbit": "30deg 70deg 30m",
+    "cameraTarget": "1m 0.3m -3m",
+    "status": "draft"
+  },
+  {
+    "id": "pengantaran-sandung",
+    "order": 6,
+    "label": "6",
+    "title": "Pengantaran ke Sandung / Pambak (Napesan)",
+    "summary": "Pengantaran tulang belulang yang telah dibersihkan dan disucikan menuju Sandung (rumah/wadah penyimpanan tulang berukir) atau Pambak sebagai persemayaman akhir.",
+    "filosofi": "Menegaskan kedudukan mulia leluhur yang telah diantarkan ke tempat yang layak dan tenang, selaras dengan penyempurnaan perjalanan liau menuju Lewu Tatau.",
+    "hotspots": ["sandung", "sandung-atap"],
+    "cameraOrbit": "18deg 72deg 18m",
+    "cameraTarget": "0m 1.45m -11m",
+    "status": "draft"
+  },
+  {
+    "id": "pali-penutupan",
+    "order": 7,
+    "label": "7",
+    "title": "Aturan Pali & Penutupan (Mabuhui)",
+    "summary": "Ketaatan terhadap aturan pantangan adat (pali) selama rangkaian berlangsung, diikuti perjamuan bersama, doa keselamatan/keberkahan, serta penutupan upacara (mabuhui).",
+    "filosofi": "Menanamkan disiplin, kehati-hatian menjaga kesucian dan kerukunan, serta rasa syukur dan harapan damai sejahtera bagi keluarga dan komunitas yang ditinggalkan.",
+    "hotspots": [],
+    "cameraOrbit": "30deg 72deg 34m",
+    "cameraTarget": "-4m 1.5m -5m",
+    "status": "draft"
+  }
+]

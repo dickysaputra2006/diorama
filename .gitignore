@@ -1,0 +1,32 @@
+# Yang di-upload ke repo/zip hanya: web/, blender/diorama_tiwah.blend,
+# blender/scripts/*.py, jalankan.bat, serve.ps1, README.md,
+# references/SUMBER_GAMBAR.csv, dan file ini.
+
+# Dokumen kerja & aturan agent
+docs/
+rules/
+.clinerules/
+.clineignore
+AGENTS.md
+CLAUDE.md
+PRD.md
+plan.md
+
+# Referensi foto (hanya daftar sumber yang ikut)
+references/*
+!references/SUMBER_GAMBAR.csv
+
+# Foto tim dan PDF jurnal (hak cipta, tidak ikut repo/zip)
+sumber/
+
+# Bukti sesi, arsip, cadangan, hasil build
+_cek/
+.archive/
+blender/backup/
+dist/
+
+# Sisa tool/OS
+*.blend1
+__pycache__/
+.vscode/
+Thumbs.db

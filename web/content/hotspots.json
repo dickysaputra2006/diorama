@@ -1,0 +1,117 @@
+[
+  {
+    "id": "balai-upacara",
+    "title": "Balai Pangun Jandau",
+    "body": "Balai upacara (Balai Pangun Jandau) didirikan pada tahap persiapan sebagai pusat kegiatan ritual dan tempat menyiapkan sarana upacara. Balai Pangun Jandau disebut sebagai balai yang didirikan dalam sehari.",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf); Anjani, JOGED 16(2), 2020",
+    "position": "-11.4m 2.4m 6.3m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "basir",
+    "title": "Basir",
+    "body": "Pemimpin/rohaniwan adat Kaharingan; berperan menuntun doa dan jalannya ritual agar penghantaran liau berlangsung tertib dan sakral. Pada tahap persiapan, keluarga bermusyawarah bersama pemimpin adat (Basir/Mantir).",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf)",
+    "position": "-8.4m 2.25m -2m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "garantung",
+    "title": "Garantung, Kangkanong, dan Gandang",
+    "body": "Perangkat musik tradisional (gong/perunggu dan gendang) pengiring prosesi; menandai kekhidmatan, menyatukan irama ritual, dan memperkuat suasana sakral. Tahap 2 dibuka dengan bunyi/iringan adat (Mauluh Gandang).",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf)",
+    "position": "-9.2m 2.35m 3.4m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "sangkai-raya",
+    "title": "Sangkaraya",
+    "body": "Struktur/tiang sakral berhias di arena ritual; melambangkan kesucian ruang upacara, tatanan kosmos, dan hubungan spiritual dengan yang Mahakuasa. Di sekelilingnya didirikan bambu kuning dan lamiang, dipasang kain berwarna kuning serta bendera panjang kuning bergambar bulan di tengah dan disinari matahari dari atas.",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf); Anjani, JOGED 16(2), 2020",
+    "position": "0m 2.6m 0.22m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "sapundu",
+    "title": "Sapundu",
+    "body": "Tiang patung ukiran tempat mengikat hewan kurban; melambangkan penanda spiritual dan pengantar simbolis perjalanan liau (roh) menuju alam keabadian.",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf)",
+    "jenis": [
+      "Sapundu Hatue: berwujud figur laki-laki bersenjata (mandau, talawang, lunju, dohong); dibuat bila arwah yang di-Tiwah-kan perempuan dengan hewan kurban betina, serta umumnya berhias warna cerah sebagai lambang kebahagiaan di alam berikutnya.",
+      "Sapundu Bawi: berwujud figur perempuan memegang wadah (mangkok, guci, tempayan, tempat sirih, atau wadah kecil) sambil menggendong bayi/balita; didirikan bila arwah yang di-Tiwah-kan laki-laki dengan hewan kurban jantan, lazimnya berhias warna cerah sebagai lambang kebahagiaan di kehidupan selanjutnya.",
+      "Sapundu Sambali: berwujud hewan (seperti kera, anjing, buaya, dll.) atau makhluk mitologi (seperti siluman ular atau manusia berkepala buaya).",
+      "Sapundu Haramaung: berwujud Macan Dahan Kalimantan yang diyakini melambangkan keberanian dan perlindungan bagi masyarakat Dayak Ngaju.",
+      "Sapundu Embak Bakas: berwujud lelaki tua berkalung padi di leher sambil menggenggam wadah kecil dan dohong (pisau kecil).",
+      "Sapundu Rahu Nyampang: berwujud sepasang laki-laki (suami) dan perempuan (istri) yang sedang melakukan persetubuhan."
+    ],
+    "position": "-2.6m 1.2m -9.33m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "wadah-tulang",
+    "title": "Wadah Tulang",
+    "body": "Wadah penyimpanan tulang belulang leluhur. Tulang yang telah dibersihkan dan disucikan pada tahap 4 diantarkan ke Sandung (rumah/wadah penyimpanan tulang berukir) atau Pambak pada tahap 6 (Napesan).",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf)",
+    "position": "-8.4m 1.42m -3.4m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "manganjan",
+    "title": "Tarian Manganjan",
+    "body": "Tarian sakral yang mengelilingi area ritual; melambangkan penghormatan, sukacita spiritual, dan kebersamaan keluarga serta warga. Anak Tiwah menari membentuk pola lantai yang selalu melingkar mengelilingi Sangkaraya, diiringi tabuhan kangkanong, gong, gandang, dan tarai.",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf); Anjani, JOGED 16(2), 2020",
+    "position": "3.24m 1.75m 2.35m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "hewan-kurban",
+    "title": "Hewan Kurban",
+    "body": "Hewan (seperti kerbau, sapi, atau babi) pada prosesi tabuh, diikat pada Sapundu; melambangkan keikhlasan berkorban, penyucian, serta bekal simbolis bagi liau. Di diorama, kurban hanya diwakili tali pada Sapundu agar kesakralan terjaga.",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf); proposal Bab 2.4",
+    "position": "4.02m 1.5m -8.36m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "sandung",
+    "title": "Sandung",
+    "body": "Rumah/wadah penyimpanan tulang belulang leluhur berukir; melambangkan penghormatan tinggi dan persemayaman yang layak setelah tulang disucikan.",
+    "source": "Naskah tim (Penjelasan-Diorama.pdf)",
+    "jenis": [
+      "Sandung Tunggal: wadah kubur berpenopang satu tiang kayu saja.",
+      "Sandung Kariring: wadah kubur di atas dua tiang kayu dengan ukuran lebih panjang dari Sandung Tunggal.",
+      "Sandung Keratun: wadah kubur berpenopang empat tiang kayu dan umumnya berukuran lebih besar dari Sandung Tunggal serta Kariring.",
+      "Sandung Raja: wadah kubur berukuran besar dengan enam hingga sembilan tiang kayu, lazimnya untuk tokoh/orang terhormat atau gabungan tulang belulang beberapa orang yang di-Tiwah-kan dalam satu upacara.",
+      "Sandung Munduk: wadah kubur yang diletakkan langsung di tanah tanpa tiang penopang, umumnya digunakan bagi yang wafat dengan cara tidak wajar."
+    ],
+    "position": "0m 2.2m -11.32m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  },
+  {
+    "id": "sandung-atap",
+    "title": "Atap dan Ukiran Sandung",
+    "body": "Burung berukuran kecil ditempatkan di atap wadah kubur; informan menyebutnya piak liau, yang kelak menjadi milik salumpuk liau (jiwa orang yang telah meninggal) di Lewu Tatau. Ornamen bulan dan bintang-bintang dicat atau diukir di satu sisi sandong, sedangkan matahari digambarkan di sisi berlawanan.",
+    "source": "Iban & Elfrida, ATRIUM 3(2), 2017",
+    "position": "0m 3.3m -10.9m",
+    "normal": "0m 1m 0m",
+    "audio": null,
+    "status": "draft"
+  }
+]
