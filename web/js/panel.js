@@ -104,5 +104,5 @@ export function createPanel({ gallery, modalOpen, mobile, onClose }) {
   });
   mobile.addEventListener('change', () => position('expanded'));
 
-  return { show, hide, element: panel };
+  return { show, hide };
 }

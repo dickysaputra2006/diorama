@@ -3,7 +3,7 @@ const MARKER_GAP = 24;
 const MARKER_STEP = 8;
 const FOCUSED_MARKER_GAP = 44;
 
-export function createHotspotLayer(viewer, showPanel) {
+export function createHotspotLayer(viewer, panel, showPanel) {
   const entries = [];
   let frame = 0;
 
@@ -13,10 +13,12 @@ export function createHotspotLayer(viewer, showPanel) {
     const { theta, phi } = viewer.getCameraOrbit();
     const direction = [Math.sin(theta) * Math.sin(phi), Math.cos(phi), Math.cos(theta) * Math.sin(phi)];
     const top = viewer.getBoundingClientRect().top;
+    const sheet = panel.open ? panel.getBoundingClientRect() : null;
     const points = entries.filter(({ element }) => !element.hidden).map((entry) => {
       const rect = entry.element.getBoundingClientRect();
       return {
         entry,
+        rect,
         selected: entry.element.getAttribute('aria-pressed') === 'true',
         x: rect.left + rect.width / 2,
         y: rect.top + rect.height / 2 - entry.offset,
@@ -26,18 +28,22 @@ export function createHotspotLayer(viewer, showPanel) {
     }).sort((first, second) => Number(second.selected) - Number(first.selected) || second.depth - first.depth);
 
     const placed = [];
-    for (const { entry, selected, x, y, room } of points) {
+    for (const { entry, rect, selected, x, y, room } of points) {
       let shift = 0;
       while (shift + MARKER_STEP <= room &&
              placed.some((point) => Math.hypot(point.x - x, point.y - y + shift) <
                (point.selected ? FOCUSED_MARKER_GAP : MARKER_GAP))) {
         shift += MARKER_STEP;
       }
+      const placedTop = rect.top - entry.offset - shift;
+      const covered = sheet && rect.left < sheet.right && rect.right > sheet.left &&
+        placedTop < sheet.bottom && placedTop + rect.height > sheet.top;
+      entry.element.toggleAttribute('data-covered', Boolean(covered));
       if (entry.offset !== -shift) {
         entry.offset = -shift;
         entry.element.style.setProperty('--marker-offset', `${entry.offset}px`);
       }
-      placed.push({ x, y: y - shift, selected });
+      if (!covered) placed.push({ x, y: y - shift, selected });
     }
   }
 
@@ -47,7 +53,9 @@ export function createHotspotLayer(viewer, showPanel) {
 
   viewer.addEventListener('load', queueSeparation);
   viewer.addEventListener('camera-change', queueSeparation);
-  new ResizeObserver(queueSeparation).observe(viewer);
+  const observer = new ResizeObserver(queueSeparation);
+  observer.observe(viewer);
+  observer.observe(panel);
 
   function hasRequiredData(hotspot) {
     if (hotspot === null || typeof hotspot !== 'object') {

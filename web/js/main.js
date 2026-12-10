@@ -1,8 +1,8 @@
-import { createGallery } from './galeri.js?v=20261210.1';
-import { createHotspotLayer } from './hotspots.js?v=20261210.1';
-import { createControls } from './kontrol.js?v=20261210.1';
-import { createPanel } from './panel.js?v=20261210.1';
-import { createStageNav } from './stages.js?v=20261210.1';
+import { createGallery } from './galeri.js?v=20261210.2';
+import { createHotspotLayer } from './hotspots.js?v=20261210.2';
+import { createControls } from './kontrol.js?v=20261210.2';
+import { createPanel } from './panel.js?v=20261210.2';
+import { createStageNav } from './stages.js?v=20261210.2';
 
 const mobile = matchMedia('(width <= 768px)');
 const assetVersion = new URL(import.meta.url).search;
@@ -33,11 +33,11 @@ async function loadData(name) {
 
 const controls = createControls(viewer, document.querySelector('.viewer-tools'));
 const gallery = createGallery(document.querySelector('#galeri'), lightbox, controls.setPaused);
-const hotspotLayer = createHotspotLayer(viewer, (content, trigger) => {
+const hotspotLayer = createHotspotLayer(viewer, document.querySelector('#panel'), (content, trigger) => {
   const position = trigger.dataset.position;
   const startOrbit = viewer.getCameraOrbit();
   panel.show({ ...content, photos: photos[content.hotspotId] }, trigger);
-  nav.focusHotspot(position, startOrbit, panel.element);
+  nav.focusHotspot(content.hotspotId, position, startOrbit);
 });
 const panel = createPanel({
   gallery,

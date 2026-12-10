@@ -19,7 +19,7 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
   max-height: none;
   margin: 0;
   padding: 0;
-  background: var(--surface);
+  background: var(--panel-surface);
   overflow: hidden;
 }
 
