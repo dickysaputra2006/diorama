@@ -32,26 +32,32 @@ function buildReferences(references) {
   summary.textContent = `Lihat daftar foto referensi (${references.length})`;
   details.append(summary);
 
-  const groups = new Map();
-  for (const { objek, pembuat, situs, lisensi, url } of references) {
-    if (!groups.has(objek)) {
-      const heading = document.createElement('h3');
-      heading.className = 'panel__label';
-      heading.textContent = objek;
-      const items = list([]);
-      groups.set(objek, items);
-      details.append(heading, items);
-    }
+  for (const [objek, photos] of Map.groupBy(references, ({ objek }) => objek)) {
+    const heading = document.createElement('h3');
+    heading.className = 'panel__label';
+    heading.textContent = objek;
+    const items = list([]);
+    const rows = Map.groupBy(photos, ({ pembuat, situs, lisensi }) =>
+      JSON.stringify([pembuat, situs, lisensi]));
 
-    const item = document.createElement('li');
-    item.textContent = `${pembuat} · ${situs} · ${lisensi} · `;
-    const link = document.createElement('a');
-    link.textContent = 'Buka sumber';
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    item.append(link);
-    groups.get(objek).append(item);
+    for (const sources of rows.values()) {
+      const { pembuat, situs, lisensi } = sources[0];
+      const item = document.createElement('li');
+      item.textContent = `${pembuat} · ${situs} · ${lisensi} · `;
+      sources.forEach(({ url }, index) => {
+        const link = document.createElement('a');
+        const label = sources.length > 1 ? `Buka sumber ${index + 1}` : 'Buka sumber';
+        link.textContent = index === 0 ? label : String(index + 1);
+        link.setAttribute('aria-label', label);
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        if (index > 0) item.append(' · ');
+        item.append(link);
+      });
+      items.append(item);
+    }
+    details.append(heading, items);
   }
   nodes.push(details);
   return nodes;

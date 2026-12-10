@@ -1,8 +1,8 @@
-import { createGallery } from './galeri.js?v=20261210.4';
-import { createHotspotLayer } from './hotspots.js?v=20261210.4';
-import { createControls } from './kontrol.js?v=20261210.4';
-import { createPanel } from './panel.js?v=20261210.4';
-import { createStageNav } from './stages.js?v=20261210.4';
+import { createGallery } from './galeri.js?v=20261210.5';
+import { createHotspotLayer } from './hotspots.js?v=20261210.5';
+import { createControls } from './kontrol.js?v=20261210.5';
+import { createPanel } from './panel.js?v=20261210.5';
+import { createStageNav } from './stages.js?v=20261210.5';
 
 const mobile = matchMedia('(width <= 768px)');
 const assetVersion = new URL(import.meta.url).search;
