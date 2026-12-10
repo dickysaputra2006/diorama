@@ -68,6 +68,17 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
 .panel__list { margin: 0.5rem 0; padding-left: 1.25rem; }
 .panel__list li + li { margin-top: 0.5rem; }
 
+.panel__references { margin: 0.5rem 0; }
+.panel__references summary {
+  align-content: center;
+  min-height: 44px;
+  color: var(--gold);
+  font-weight: 700;
+  cursor: pointer;
+}
+.panel__references h3 { font-size: 1rem; }
+.panel__references a { color: var(--gold); }
+
 .galeri { margin-bottom: 1rem; }
 .galeri__header {
   display: flex;

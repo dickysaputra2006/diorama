@@ -16,6 +16,47 @@ function list(items) {
   return element;
 }
 
+function buildReferences(references) {
+  if (!Array.isArray(references)) {
+    return [paragraph('panel__text', 'Daftar foto referensi gagal dimuat.')];
+  }
+
+  const nodes = [paragraph('panel__text', `Model 3D dibuat berdasarkan ${references.length} foto referensi.`)];
+  if (references.some(({ lisensi }) => /^hak cipta\b/i.test(lisensi))) {
+    nodes.push(paragraph('panel__note', 'Foto berhak cipta hanya dipakai sebagai acuan bentuk dan tidak ditampilkan.'));
+  }
+
+  const details = document.createElement('details');
+  details.className = 'panel__references';
+  const summary = document.createElement('summary');
+  summary.textContent = `Lihat daftar foto referensi (${references.length})`;
+  details.append(summary);
+
+  const groups = new Map();
+  for (const { objek, pembuat, situs, lisensi, url } of references) {
+    if (!groups.has(objek)) {
+      const heading = document.createElement('h3');
+      heading.className = 'panel__label';
+      heading.textContent = objek;
+      const items = list([]);
+      groups.set(objek, items);
+      details.append(heading, items);
+    }
+
+    const item = document.createElement('li');
+    item.textContent = `${pembuat} · ${situs} · ${lisensi} · `;
+    const link = document.createElement('a');
+    link.textContent = 'Buka sumber';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    item.append(link);
+    groups.get(objek).append(item);
+  }
+  nodes.push(details);
+  return nodes;
+}
+
 function buildBody(content) {
   const nodes = [];
   if (content.summary) nodes.push(paragraph('panel__text', content.summary));
@@ -26,9 +67,9 @@ function buildBody(content) {
   if (content.jenis?.length) nodes.push(paragraph('panel__label', 'Jenis'), list(content.jenis));
   if (content.catatan) nodes.push(paragraph('panel__note', content.catatan));
   for (const group of content.groups ?? []) {
-    if (group.title && group.items?.length) {
-      nodes.push(paragraph('panel__label', group.title), list(group.items));
-    }
+    if (group.title) nodes.push(paragraph('panel__label', group.title));
+    if (group.id === 'referensi-visual') nodes.push(...buildReferences(content.references));
+    if (group.items?.length) nodes.push(list(group.items));
   }
   if (content.source) nodes.push(paragraph('panel__source', `Sumber: ${content.source}`));
   return nodes;

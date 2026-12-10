@@ -1,8 +1,8 @@
-import { createGallery } from './galeri.js?v=20261210.3';
-import { createHotspotLayer } from './hotspots.js?v=20261210.3';
-import { createControls } from './kontrol.js?v=20261210.3';
-import { createPanel } from './panel.js?v=20261210.3';
-import { createStageNav } from './stages.js?v=20261210.3';
+import { createGallery } from './galeri.js?v=20261210.4';
+import { createHotspotLayer } from './hotspots.js?v=20261210.4';
+import { createControls } from './kontrol.js?v=20261210.4';
+import { createPanel } from './panel.js?v=20261210.4';
+import { createStageNav } from './stages.js?v=20261210.4';
 
 const mobile = matchMedia('(width <= 768px)');
 const assetVersion = new URL(import.meta.url).search;
@@ -25,8 +25,8 @@ function showError(message) {
   status.textContent = message;
 }
 
-async function loadData(name) {
-  const response = await fetch(`./content/${name}.json${assetVersion}`);
+async function loadData(name, directory = 'content') {
+  const response = await fetch(`./${directory}/${name}.json${assetVersion}`);
   if (!response.ok) throw new Error(`${name}.json (HTTP ${response.status})`);
   return response.json();
 }
@@ -94,9 +94,10 @@ if (viewer.loaded) loading.hidden = true;
 
 async function init() {
   try {
-    const [hotspots, stages, credits, photoData] = await Promise.all(
-      ['hotspots', 'stages', 'credits', 'foto'].map(loadData),
-    );
+    const [hotspots, stages, credits, photoData, references] = await Promise.all([
+      ...['hotspots', 'stages', 'credits', 'foto'].map((name) => loadData(name)),
+      loadData('referensi', 'data').catch(() => null),
+    ]);
     if (![hotspots, stages, credits].every(Array.isArray)) throw new Error('format data bukan daftar');
     if (!photoData || typeof photoData !== 'object' || Array.isArray(photoData) ||
         !Object.values(photoData).every(Array.isArray)) {
@@ -108,7 +109,7 @@ async function init() {
     creditsButton.disabled = false;
     creditsButton.addEventListener('click', () => {
       panel.hide();
-      panel.show({ title: 'Sumber & Kredit', groups: credits }, creditsButton);
+      panel.show({ title: 'Sumber & Kredit', groups: credits, references }, creditsButton);
     });
     if (firstVisit() && !onboarding.open) openHelp();
   } catch (error) {
