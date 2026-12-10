@@ -24,6 +24,7 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
 .panel[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .panel[data-position="peek"] { height: auto; }
 .panel__heading {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -38,18 +39,15 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
 }
 
 #sheet-handle {
-  display: grid;
-  place-items: center;
-  padding: 0;
+  padding-inline: 8px;
+  font-size: 0.875rem;
   touch-action: none;
 }
 
-#sheet-handle::before {
+#sheet-handle::after {
   content: "";
-  width: 22px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--muted);
+  position: absolute;
+  inset: 4px 52px 4px 4px;
 }
 
 .panel__content {

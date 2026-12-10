@@ -65,7 +65,7 @@ def texture():
 
 def ground():
     obj = bpy.data.objects["ENV_Tanah"]
-    size = 120
+    size = 400
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=32, y_subdivisions=32, size=size)
     grid = bpy.context.object
     obj.data = grid.data
@@ -74,8 +74,18 @@ def ground():
     obj.location = (0, 0, 0)
     obj.scale = (1, 1, 1)
     mesh = obj.data
-    for uv in mesh.uv_layers.active.data:
-        uv.uv *= size / 4  # Empat meter per ubin, sama seperti arena awal.
+    spacing = size / 32
+    for vertex in mesh.vertices:
+        for axis in range(2):
+            step = abs(vertex.co[axis]) / spacing
+            distance = 2 * min(step, 10) + 30 * max(0, step - 10)
+            vertex.co[axis] = math.copysign(distance, vertex.co[axis])
+        outer = max(0, vertex.co.xy.length - 32)
+        # Tanah melandai di kejauhan agar batas kisi tersembunyi di balik cakrawala.
+        vertex.co.z = -0.001 * outer**2
+    for loop, uv in zip(mesh.loops, mesh.uv_layers.active.data):
+        uv.uv = mesh.vertices[loop.vertex_index].co.xy / 4
+    mesh.update()
     attr = mesh.color_attributes.new(name="Arena", type="FLOAT_COLOR", domain="POINT")
     soil, edge, grass = [np.array(linear(c)) for c in ("B89A72","6E8B4E","5C7A40")]
     for v in mesh.vertices:

@@ -49,7 +49,10 @@
         max-field-of-view="30deg">
         <span slot="progress-bar" hidden></span>
       </model-viewer>
-      <p class="watermark">© 2026 Kelompok 2 ·Institut Agama Hindu Negeri Tampung Penyang Palangka Raya / Teknologi Informasi</p>
+      <p class="watermark">
+        <span class="watermark__full">© 2026 Kelompok 2 · Institut Agama Hindu Negeri Tampung Penyang Palangka Raya · Teknologi Informasi</span>
+        <span class="watermark__short">© 2026 Kelompok 2 · IAHN-TP Palangka Raya</span>
+      </p>
 
       <div id="loading" class="loading" aria-labelledby="loading-title">
         <h2 id="loading-title">Diorama Upacara Tiwah</h2>
@@ -60,7 +63,7 @@
 
     <dialog id="panel" class="panel" aria-labelledby="panel-title">
       <div class="panel__heading">
-        <button id="sheet-handle" type="button" aria-controls="panel-content" aria-expanded="false" aria-label="Perluas panel"></button>
+        <button id="sheet-handle" type="button" aria-controls="panel-content" aria-expanded="false">▲ Baca</button>
         <h2 id="panel-title"></h2>
         <button id="panel-close" class="icon" type="button" aria-label="Tutup panel">×</button>
       </div>
@@ -86,7 +89,9 @@
       <output id="stage-count">Semua tahapan</output>
       <button id="next-stage" type="button" disabled>Berikutnya ›</button>
     </div>
-    <nav id="stage-nav" class="stage-nav" aria-label="Tahapan ritual"></nav>
+    <div id="timeline" class="timeline">
+      <nav id="stage-nav" class="stage-nav" aria-label="Tahapan ritual"></nav>
+    </div>
   </footer>
 
   <dialog id="onboarding" class="onboarding" aria-labelledby="onboarding-title">

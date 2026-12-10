@@ -13,10 +13,17 @@ export function createStageNav({ container, viewer, filterHotspots, showPanel, h
   const next = document.querySelector('#next-stage');
   const count = document.querySelector('#stage-count');
   const reset = document.querySelector('#reset');
+  const timeline = container.parentElement;
   let stages = [];
   let buttons = [];
   let active = -1;
   let cameraRevision = false;
+
+  function updateFades() {
+    const left = container.scrollLeft;
+    timeline.toggleAttribute('data-fade-left', left > 1);
+    timeline.toggleAttribute('data-fade-right', container.scrollWidth - container.clientWidth - left > 1);
+  }
 
   function moveCamera(immediate = false) {
     const stage = stages[active] ?? all;
@@ -55,6 +62,7 @@ export function createStageNav({ container, viewer, filterHotspots, showPanel, h
     else showPanel(stage, trigger);
     moveCamera(initial);
     centerChip(buttons[index], !initial);
+    updateFades();
   }
 
   function render(list) {
@@ -76,6 +84,8 @@ export function createStageNav({ container, viewer, filterHotspots, showPanel, h
   previous.addEventListener('click', () => select(active - 1, previous));
   next.addEventListener('click', () => select(active === stages.length - 1 ? 0 : active + 1, next));
   reset.addEventListener('click', () => moveCamera(true));
+  container.addEventListener('scroll', updateFades, { passive: true });
+  new ResizeObserver(updateFades).observe(container);
   narrow.addEventListener('change', () => {
     moveCamera(true);
     if (buttons[active]) centerChip(buttons[active], false);

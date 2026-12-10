@@ -51,7 +51,7 @@ export function createPanel({ gallery, modalOpen, onClose }) {
     const expanded = value === 'expanded';
     contentRegion.hidden = !expanded;
     handle.setAttribute('aria-expanded', String(expanded));
-    handle.setAttribute('aria-label', expanded ? 'Ciutkan panel' : 'Perluas panel');
+    handle.textContent = expanded ? '▼ Kecilkan' : '▲ Baca';
   }
 
   function show(content, source) {
