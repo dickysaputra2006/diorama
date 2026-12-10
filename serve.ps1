@@ -2,6 +2,8 @@
 # Jalankan dari folder ini: powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1
 # Root = .\web, alamat http://localhost:8000/
 
+param([int]$Port = 8000)
+
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $PSScriptRoot 'web'
 if (-not (Test-Path -LiteralPath $root)) {
@@ -9,14 +11,14 @@ if (-not (Test-Path -LiteralPath $root)) {
     exit 1
 }
 $rootFull = (Resolve-Path -LiteralPath $root).Path
-$prefix = 'http://localhost:8000/'
+$prefix = "http://localhost:${Port}/"
 
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add($prefix)
 try {
     $listener.Start()
 } catch {
-    Write-Host "Port 8000 tidak bisa dipakai: $($_.Exception.Message)"
+    Write-Host "Port $Port tidak bisa dipakai: $($_.Exception.Message)"
     exit 1
 }
 
@@ -35,13 +37,14 @@ $mime = @{
 }
 
 Write-Host "Server jalan di $prefix (root: $rootFull)."
-Write-Host "Buka http://localhost:8000/ lalu tutup jendela ini untuk menghentikan server."
+Write-Host "Buka $prefix lalu tutup jendela ini untuk menghentikan server."
 
 while ($listener.IsListening) {
     $context = $listener.GetContext()
     $request = $context.Request
     $response = $context.Response
     try {
+        $response.Headers['Cache-Control'] = 'no-cache'
         $relative = [System.Uri]::UnescapeDataString($request.Url.AbsolutePath).TrimStart('/')
         if ($relative -eq '') { $relative = 'index.html' }
         $candidate = Join-Path $rootFull $relative.Replace('/', '\')
@@ -60,7 +63,9 @@ while ($listener.IsListening) {
             $bytes = [System.IO.File]::ReadAllBytes($path)
         }
         $response.ContentLength64 = $bytes.Length
-        $response.OutputStream.Write($bytes, 0, $bytes.Length)
+        if ($request.HttpMethod -ne 'HEAD') {
+            $response.OutputStream.Write($bytes, 0, $bytes.Length)
+        }
     } catch {
         $response.StatusCode = 500
     } finally {

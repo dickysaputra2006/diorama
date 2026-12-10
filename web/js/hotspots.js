@@ -1,6 +1,7 @@
 const NORMAL_DEFAULT = '0m 1m 0m';
 const MARKER_GAP = 24;
 const MARKER_STEP = 8;
+const FOCUSED_MARKER_GAP = 44;
 
 export function createHotspotLayer(viewer, showPanel) {
   const entries = [];
@@ -8,38 +9,40 @@ export function createHotspotLayer(viewer, showPanel) {
 
   function separateMarkers() {
     frame = 0;
-    if (!viewer.loaded || !viewer.hasAttribute('data-overview')) return;
+    if (!viewer.loaded) return;
     const { theta, phi } = viewer.getCameraOrbit();
     const direction = [Math.sin(theta) * Math.sin(phi), Math.cos(phi), Math.cos(theta) * Math.sin(phi)];
     const top = viewer.getBoundingClientRect().top;
-    const points = entries.map((entry) => {
+    const points = entries.filter(({ element }) => !element.hidden).map((entry) => {
       const rect = entry.element.getBoundingClientRect();
       return {
         entry,
+        selected: entry.element.getAttribute('aria-pressed') === 'true',
         x: rect.left + rect.width / 2,
         y: rect.top + rect.height / 2 - entry.offset,
         room: Math.max(0, rect.top - entry.offset - top),
         depth: entry.position.reduce((sum, coordinate, i) => sum + coordinate * direction[i], 0),
       };
-    }).sort((first, second) => second.depth - first.depth);
+    }).sort((first, second) => Number(second.selected) - Number(first.selected) || second.depth - first.depth);
 
     const placed = [];
-    for (const { entry, x, y, room } of points) {
+    for (const { entry, selected, x, y, room } of points) {
       let shift = 0;
       while (shift + MARKER_STEP <= room &&
-             placed.some((point) => Math.hypot(point.x - x, point.y - y + shift) < MARKER_GAP)) {
+             placed.some((point) => Math.hypot(point.x - x, point.y - y + shift) <
+               (point.selected ? FOCUSED_MARKER_GAP : MARKER_GAP))) {
         shift += MARKER_STEP;
       }
       if (entry.offset !== -shift) {
         entry.offset = -shift;
         entry.element.style.setProperty('--marker-offset', `${entry.offset}px`);
       }
-      placed.push({ x, y: y - shift });
+      placed.push({ x, y: y - shift, selected });
     }
   }
 
   function queueSeparation() {
-    if (!frame && viewer.hasAttribute('data-overview')) frame = requestAnimationFrame(separateMarkers);
+    if (!frame) frame = requestAnimationFrame(separateMarkers);
   }
 
   viewer.addEventListener('load', queueSeparation);
@@ -71,6 +74,7 @@ export function createHotspotLayer(viewer, showPanel) {
     button.addEventListener('click', () => {
       clearSelection();
       button.setAttribute('aria-pressed', 'true');
+      queueSeparation();
       showPanel({
         hotspotId: hotspot.id,
         title: hotspot.title,
@@ -105,7 +109,7 @@ export function createHotspotLayer(viewer, showPanel) {
     viewer.toggleAttribute('data-overview', visible === null);
     entries.forEach((entry) => {
       entry.element.hidden = visible !== null && !visible.has(entry.id);
-      if (visible !== null && entry.offset !== 0) {
+      if (entry.element.hidden && entry.offset !== 0) {
         entry.offset = 0;
         entry.element.style.removeProperty('--marker-offset');
       }

@@ -1,5 +1,3 @@
-const narrow = matchMedia('(max-width: 767px)');
-
 function paragraph(className, text) {
   const element = document.createElement('p');
   element.className = className;
@@ -36,7 +34,7 @@ function buildBody(content) {
   return nodes;
 }
 
-export function createPanel({ gallery, modalOpen, onClose }) {
+export function createPanel({ gallery, modalOpen, mobile, onClose }) {
   const panel = document.querySelector('#panel');
   const title = document.querySelector('#panel-title');
   const contentRegion = document.querySelector('#panel-content');
@@ -59,7 +57,7 @@ export function createPanel({ gallery, modalOpen, onClose }) {
     title.textContent = content.title;
     body.replaceChildren(...buildBody(content));
     gallery.render(content.photos);
-    position(narrow.matches && !content.photos && !content.hotspotId && !content.groups ? 'peek' : 'expanded');
+    position(mobile.matches && !content.photos && !content.hotspotId && !content.groups ? 'peek' : 'expanded');
     if (!panel.open) panel.show();
     contentRegion.scrollTop = 0;
     trigger?.focus({ preventScroll: true });
@@ -104,7 +102,7 @@ export function createPanel({ gallery, modalOpen, onClose }) {
       hide(panel.contains(document.activeElement));
     }
   });
-  narrow.addEventListener('change', () => position('expanded'));
+  mobile.addEventListener('change', () => position('expanded'));
 
-  return { show, hide };
+  return { show, hide, element: panel };
 }

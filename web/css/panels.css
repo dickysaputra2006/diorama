@@ -9,11 +9,13 @@ dialog {
 dialog::backdrop { background: rgb(28 23 20 / 78%); }
 
 .panel {
-  position: relative;
-  inset: auto;
-  width: 100%;
+  position: absolute;
+  inset: auto var(--inset) 0;
+  z-index: 3;
+  width: auto;
   max-width: none;
-  height: min(40dvh, 100%);
+  height: min(40dvh, calc(100% - 90px));
+  border-radius: var(--radius) var(--radius) 0 0;
   max-height: none;
   margin: 0;
   padding: 0;
@@ -122,8 +124,8 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
 .onboarding p { margin: 2px 0 0; color: var(--muted); }
 .onboarding .primary { width: 100%; }
 
-@media (min-width: 768px) {
-  .panel { width: var(--panel-width); height: 100%; }
+@media (width > 768px) {
+  .panel { position: relative; inset: auto; width: var(--panel-width); height: 100%; border-radius: var(--radius); }
   .panel__heading { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px var(--inset); }
   #sheet-handle { display: none; }
   #panel-title { font-size: 1.25rem; }

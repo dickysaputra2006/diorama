@@ -5,21 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diorama Digital 3D Upacara Tiwah</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/panels.css">
-  <script type="module" src="./vendor/model-viewer.min.js"></script>
-  <script type="module" src="./js/main.js"></script>
+  <link rel="stylesheet" href="./css/style.css?v=20261210.1">
+  <link rel="stylesheet" href="./css/panels.css?v=20261210.1">
+  <script type="module" src="./vendor/model-viewer.min.js?v=20261210.1"></script>
+  <script type="module" src="./js/main.js?v=20261210.1"></script>
 </head>
 <body>
   <header class="site-header">
     <h1>Diorama Upacara Tiwah</h1>
     <div class="header-actions">
-      <button id="help" class="icon" type="button" aria-label="Bantuan" title="Bantuan">?</button>
-      <button id="reset" class="icon" type="button" aria-label="Reset kamera" title="Reset kamera" disabled>⌂</button>
+      <button id="help" class="icon" type="button" aria-label="Bantuan" title="Bantuan">
+        <span aria-hidden="true">?</span><span class="header-actions__label">Bantuan</span>
+      </button>
+      <button id="reset" class="icon" type="button" aria-label="Reset tampilan" title="Reset tampilan" disabled>
+        <span aria-hidden="true">⌂</span><span class="header-actions__label">Reset tampilan</span>
+      </button>
       <button id="credits" class="icon" type="button" aria-label="Sumber &amp; Kredit" title="Sumber &amp; Kredit" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M5 3h11l3 3v15H5z M15 3v4h4 M8 11h8 M8 15h8 M8 18h5"/>
         </svg>
+        <span class="header-actions__label">Sumber &amp; Kredit</span>
       </button>
     </div>
   </header>
@@ -32,7 +37,7 @@
       <model-viewer
         id="viewer"
         class="viewer"
-        src="./models/diorama_tiwah.glb"
+        src="./models/diorama_tiwah.glb?v=20261210.1"
         alt="Diorama arena upacara Tiwah: Sandung, Sapundu, Sangkaraya, dan Balai."
         camera-controls
         interaction-prompt="none"
@@ -44,7 +49,7 @@
         interpolation-decay="150"
         camera-target="1.3m 0.8m 4.3m"
         camera-orbit="30deg 63deg 41m"
-        min-camera-orbit="auto 25deg 16m"
+        min-camera-orbit="auto 25deg 10m"
         max-camera-orbit="auto 88deg 54m"
         max-field-of-view="30deg">
         <span slot="progress-bar" hidden></span>
@@ -86,7 +91,7 @@
   <footer class="tour">
     <div class="tour-controls" aria-label="Tur berpanduan">
       <button id="previous-stage" type="button" disabled>‹ Sebelumnya</button>
-      <output id="stage-count">Semua tahapan</output>
+      <output id="stage-count">Lihat semua titik</output>
       <button id="next-stage" type="button" disabled>Berikutnya ›</button>
     </div>
     <div id="timeline" class="timeline">

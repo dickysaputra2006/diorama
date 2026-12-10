@@ -1,9 +1,11 @@
-import { createGallery } from './galeri.js';
-import { createHotspotLayer } from './hotspots.js';
-import { createControls } from './kontrol.js';
-import { createPanel } from './panel.js';
-import { createStageNav } from './stages.js';
+import { createGallery } from './galeri.js?v=20261210.1';
+import { createHotspotLayer } from './hotspots.js?v=20261210.1';
+import { createControls } from './kontrol.js?v=20261210.1';
+import { createPanel } from './panel.js?v=20261210.1';
+import { createStageNav } from './stages.js?v=20261210.1';
 
+const mobile = matchMedia('(width <= 768px)');
+const assetVersion = new URL(import.meta.url).search;
 const viewer = document.querySelector('#viewer');
 const loading = document.querySelector('#loading');
 const progress = document.querySelector('#model-progress');
@@ -24,7 +26,7 @@ function showError(message) {
 }
 
 async function loadData(name) {
-  const response = await fetch(`./content/${name}.json`);
+  const response = await fetch(`./content/${name}.json${assetVersion}`);
   if (!response.ok) throw new Error(`${name}.json (HTTP ${response.status})`);
   return response.json();
 }
@@ -32,16 +34,24 @@ async function loadData(name) {
 const controls = createControls(viewer, document.querySelector('.viewer-tools'));
 const gallery = createGallery(document.querySelector('#galeri'), lightbox, controls.setPaused);
 const hotspotLayer = createHotspotLayer(viewer, (content, trigger) => {
+  const position = trigger.dataset.position;
+  const startOrbit = viewer.getCameraOrbit();
   panel.show({ ...content, photos: photos[content.hotspotId] }, trigger);
+  nav.focusHotspot(position, startOrbit, panel.element);
 });
 const panel = createPanel({
   gallery,
   modalOpen: () => lightbox.open || onboarding.open,
-  onClose: hotspotLayer.clearSelection,
+  mobile,
+  onClose: () => {
+    hotspotLayer.clearSelection();
+    nav.restoreHotspot();
+  },
 });
 const nav = createStageNav({
   container: document.querySelector('#stage-nav'),
   viewer,
+  mobile,
   filterHotspots: hotspotLayer.filterByHotspotIds,
   showPanel: panel.show,
   hidePanel: panel.hide,
@@ -97,7 +107,7 @@ async function init() {
     nav.render(stages);
     creditsButton.disabled = false;
     creditsButton.addEventListener('click', () => {
-      hotspotLayer.clearSelection();
+      panel.hide();
       panel.show({ title: 'Sumber & Kredit', groups: credits }, creditsButton);
     });
     if (firstVisit() && !onboarding.open) openHelp();
