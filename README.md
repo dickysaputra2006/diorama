@@ -15,6 +15,7 @@ Diorama 3D interaktif Upacara Tiwah (Hindu Kaharingan, Dayak Ngaju) untuk UAS Ke
 - Keyboard PC: `W`/`S`/`A`/`D` menggeser kamera, `Q`/`E` memutar, `Esc` menutup panel.
 - HP: tombol panah dan tombol putar di kiri bawah, atau sentuh dan geser di kanvas.
 - Bar tahapan: Pendahuluan, 1-7, Semua, dan Sumber & Kredit.
+- Galeri foto asli tersedia di panel hotspot yang punya foto. Untuk membangun ulang dari file sumber lengkap di `references/`, jalankan `powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/bangun_foto.ps1` dari root proyek.
 
 ## Struktur folder
 

@@ -21,6 +21,7 @@ export function createHotspotLayer(viewer, showPanel) {
     button.setAttribute('aria-label', hotspot.title);
     button.addEventListener('click', () => {
       showPanel({
+        hotspotId: hotspot.id,
         title: hotspot.title,
         summary: hotspot.body,
         jenis: hotspot.jenis,

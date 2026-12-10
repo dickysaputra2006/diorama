@@ -30,6 +30,7 @@ export function createControls(viewer, container) {
   let frame = 0;
   let previous = 0;
   let goal = null;
+  let paused = false;
 
   function mulai() {
     if (goal !== null) {
@@ -102,6 +103,9 @@ export function createControls(viewer, container) {
     button.textContent = glyph;
     button.setAttribute('aria-label', label);
     button.addEventListener('pointerdown', (event) => {
+      if (paused) {
+        return;
+      }
       event.preventDefault();
       button.setPointerCapture(event.pointerId);
       press(action);
@@ -131,7 +135,7 @@ export function createControls(viewer, container) {
 
   document.addEventListener('keydown', (event) => {
     const action = KEY_ACTIONS[event.code];
-    if (action === undefined || event.ctrlKey || event.altKey || event.metaKey || onTextField(document.activeElement)) {
+    if (paused || action === undefined || event.ctrlKey || event.altKey || event.metaKey || onTextField(document.activeElement)) {
       return;
     }
     event.preventDefault();
@@ -145,4 +149,17 @@ export function createControls(viewer, container) {
   });
 
   window.addEventListener('blur', () => held.clear());
+
+  function setPaused(value) {
+    paused = value;
+    pad.inert = value;
+    if (value) {
+      held.clear();
+      cancelAnimationFrame(frame);
+      frame = 0;
+      goal = null;
+    }
+  }
+
+  return { setPaused };
 }

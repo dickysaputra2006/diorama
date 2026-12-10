@@ -1,3 +1,4 @@
+import { createGallery } from './galeri.js';
 import { createHotspotLayer } from './hotspots.js';
 import { createControls } from './kontrol.js';
 import { createStageNav } from './stages.js';
@@ -6,6 +7,7 @@ const DATA_URLS = {
   hotspots: './content/hotspots.json',
   stages: './content/stages.json',
   credits: './content/credits.json',
+  photos: './content/foto.json',
 };
 const NARROW_QUERY = '(max-width: 599px)';
 const NARROW_RADIUS_SCALE = 1.7;
@@ -18,6 +20,7 @@ const stage = document.querySelector('.stage');
 const panel = document.querySelector('#panel');
 const panelTitle = document.querySelector('#panel-title');
 const panelBody = document.querySelector('#panel-body');
+const lightbox = document.querySelector('#galeri-lightbox');
 
 function showStatus(message) {
   status.textContent = message;
@@ -94,6 +97,7 @@ function buildPanelBody(content) {
 
 let panelTrigger = null;
 let panelRestoresFocus = false;
+let photos = {};
 
 function showPanel(content) {
   if (!panel.open) {
@@ -102,6 +106,8 @@ function showPanel(content) {
   }
   panelTitle.textContent = content.title;
   panelBody.replaceChildren(...buildPanelBody(content));
+  gallery.render(photos[content.hotspotId]);
+  panel.scrollTop = 0;
 }
 
 function hidePanel() {
@@ -130,7 +136,8 @@ function loadJson(url) {
 }
 
 const hotspotLayer = createHotspotLayer(viewer, showPanel);
-createControls(viewer, stage);
+const controls = createControls(viewer, stage);
+const gallery = createGallery(document.querySelector('#galeri'), lightbox, controls.setPaused);
 const nav = createStageNav({
   container: stageNav,
   viewer,
@@ -153,14 +160,20 @@ function addCreditsButton(credits) {
 
 async function init() {
   try {
-    const [hotspots, stages, credits] = await Promise.all([
+    const [hotspots, stages, credits, photoData] = await Promise.all([
       loadJson(DATA_URLS.hotspots),
       loadJson(DATA_URLS.stages),
       loadJson(DATA_URLS.credits),
+      loadJson(DATA_URLS.photos),
     ]);
     if (!Array.isArray(hotspots) || !Array.isArray(stages) || !Array.isArray(credits)) {
       throw new Error('format data bukan daftar');
     }
+    if (photoData === null || typeof photoData !== 'object' || Array.isArray(photoData) ||
+        !Object.values(photoData).every(Array.isArray)) {
+      throw new Error('format data galeri tidak valid');
+    }
+    photos = photoData;
     hotspotLayer.render(hotspots);
     nav.render(stages);
     addCreditsButton(credits);
@@ -173,13 +186,13 @@ async function init() {
 }
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && !lightbox.open) {
     hidePanel();
   }
 });
 
 document.addEventListener('pointerdown', (event) => {
-  if (panel.open && !panel.contains(event.target)) {
+  if (panel.open && !lightbox.open && !panel.contains(event.target)) {
     hidePanel();
   }
 });

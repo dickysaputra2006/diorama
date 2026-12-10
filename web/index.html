@@ -38,9 +38,32 @@
   <dialog id="panel" class="panel" aria-labelledby="panel-title">
     <div class="panel__inner">
       <h2 id="panel-title" class="panel__title"></h2>
+      <section id="galeri" class="galeri" aria-labelledby="galeri-title" hidden>
+        <div class="galeri__header">
+          <h3 id="galeri-title" class="panel__label">Foto asli</h3>
+          <div class="galeri__arrows" hidden>
+            <button type="button" aria-label="Geser foto ke kiri">‹</button>
+            <button type="button" aria-label="Geser foto ke kanan">›</button>
+          </div>
+        </div>
+        <div class="galeri__strip"></div>
+      </section>
       <div id="panel-body" class="panel__body"></div>
       <form method="dialog" class="panel__actions">
         <button class="panel__close" type="submit">Tutup</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="galeri-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <img class="lightbox__image" alt="">
+    <div class="lightbox__caption">
+      <h2 id="lightbox-title"></h2>
+      <p class="lightbox__author"></p>
+      <p class="lightbox__credit"></p>
+      <form method="dialog" class="lightbox__actions">
+        <a class="lightbox__source" target="_blank" rel="noopener">Lihat sumber</a>
+        <button class="panel__close" type="submit" autofocus>Tutup</button>
       </form>
     </div>
   </dialog>
