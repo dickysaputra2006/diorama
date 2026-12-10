@@ -85,6 +85,7 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
 .galeri__thumbnail {
