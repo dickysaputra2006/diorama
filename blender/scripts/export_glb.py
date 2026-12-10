@@ -14,8 +14,8 @@ import bpy
 
 EXPORT_COLLECTIONS = ("01_ENV", "02_SARANA", "03_PERLENGKAPAN")
 OUTPUT_RELATIVE = Path("web") / "models" / "diorama_tiwah.glb"
-MAX_TRIANGLES = 300_000
-MAX_BYTES = 15 * 1024 * 1024
+MAX_TRIANGLES = 20_000
+MAX_BYTES = 2_000_000
 
 
 def fail(message):
@@ -89,6 +89,9 @@ def export(objects, destination):
         export_image_format="AUTO",
         export_texcoords=True,
         export_normals=True,
+        export_vertex_color="NAME",
+        export_vertex_color_name="Arena",
+        export_all_vertex_colors=False,
         export_tangents=False,
         export_attributes=False,
         export_unused_images=False,

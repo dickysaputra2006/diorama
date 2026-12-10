@@ -40,7 +40,7 @@ from build_wadah_kerbau import seg, silinder
 COLLECTION_NAME = "03_PERLENGKAPAN"
 EXPORT_COLLECTIONS = ("01_ENV", "02_SARANA", "03_PERLENGKAPAN")
 MAX_TOTAL_TRIANGLES = 4000
-MAX_PENARI_TRIANGLES = 150
+MAX_PENARI_TRIANGLES = 210
 ROUGHNESS = 0.8
 SPECULAR_LEVEL = 0.2
 MAX_RADII = 17.5
@@ -49,6 +49,7 @@ CLEARANCE_SKIP_PREFIX = "ENV_"
 CENTER_PREFIX = "SKR_"
 
 PALETTE = {
+    "rambut": "#1E1A18",
     "baju0": "#6B5A47",
     "baju1": "#7A5C3E",
     "baju2": "#55606B",
@@ -220,13 +221,38 @@ def putar_lokal(vertices, sudut):
     return [(x * kosinus - y * sinus, x * sinus + y * kosinus, z) for x, y, z in vertices]
 
 
-def bagian_figur(baju, selendang=None, mandau=None, lengan=(1, -1)):
+def rambut(center, radius, gaya):
+    """Tudung rambut terbuka dengan garis rambut lebih rendah di belakang."""
+    x, y, z = center
+    verts = [(x, y, z + radius * 1.04)]
+    faces = []
+    for ring in (1, 2):
+        for i in range(8):
+            a = math.tau * i / 8
+            phi = ring * (math.pi / 2 + .34 * math.sin(a)) / 2
+            r = radius * 1.08
+            verts.append((x + r*math.sin(phi)*math.cos(a), y + r*math.sin(phi)*math.sin(a), z + r*math.cos(phi)))
+    for i in range(8):
+        j = (i+1) % 8
+        faces.extend(((0, 1+i, 1+j), (1+i, 9+i, 9+j, 1+j)))
+    parts = [(verts, faces, "rambut")]
+    if gaya == "sanggul":
+        parts.append((*bola((x,y+radius,z+.025), .075, 6, 3), "rambut"))
+    elif gaya == "panjang":
+        parts.append((*box((x,y+radius*.75,z-.09), (.18,.07,.24)), "rambut"))
+    elif gaya == "ikat":
+        parts.append((*cylinder((x,y),z+.012,z+.035,radius*1.10,8), "selendang_merah"))
+    return parts
+
+
+def bagian_figur(baju, selendang=None, mandau=None, lengan=(1, -1), gaya="pendek"):
     """Figur pion: rok 8 sisi, badan meruncing, kepala bola tanpa wajah, dua lengan balok."""
     parts = [
         (*cylinder((0.0, 0.0), 0.0, SKIRT_Z, SKIRT_RADIUS, 8), baju),
         (*silinder((0.0, 0.0, SKIRT_Z), (0.0, 0.0, TORSO_TOP), SKIRT_RADIUS, 0.16, 8), baju),
         (*bola((0.0, 0.0, KEPALA_Z), KEPALA_RADIUS, 6, 3), "kulit_tubuh"),
     ]
+    parts.extend(rambut((0, 0, KEPALA_Z), KEPALA_RADIUS, gaya))
     for sisi, arah in zip((1, -1), lengan):
         bahu = (sisi * BAHU_X, 0.0, BAHU_Z)
         ujung = (sisi * 0.30, -0.16, 1.56) if arah > 0 else (sisi * 0.26, -0.10, 0.96)
@@ -328,7 +354,7 @@ def bagian_pengusung():
         for y in (-TLG_USUNGAN_Y, TLG_USUNGAN_Y)
     ]
     for indeks, (x, y) in enumerate(posisi):
-        for part_verts, part_faces, key in bagian_figur(BAJU[indeks % len(BAJU)], lengan=(1, 1)):
+        for part_verts, part_faces, key in bagian_figur(BAJU[indeks % len(BAJU)], lengan=(1, 1), gaya="ikat" if indeks % 2 else "pendek"):
             parts.append(([(vx + x, vy + y, vz) for vx, vy, vz in part_verts], part_faces, key))
     return parts
 
@@ -339,6 +365,7 @@ def bagian_penjaga():
     parts = [
         (*cylinder((x, y), 0.0, 0.34, 0.24, 8), "baju3"),
         (*silinder((x, y, 0.34), (x, y, 0.78), 0.24, 0.18, 8), "baju3"),
+        *rambut((x,y,.90), .13, "pendek"),
         (*bola((x, y, 0.90), 0.13, 6, 3), "kulit_tubuh"),
         (*seg((x + 0.18, y, 0.72), (x + 0.30, y - 0.12, 0.44), 0.08, 0.08, 0.07, 0.07), "baju3"),
         (*seg((x - 0.18, y, 0.72), (x - 0.30, y - 0.12, 0.44), 0.08, 0.08, 0.07, 0.07), "baju3"),
@@ -353,6 +380,7 @@ def bagian_basir():
         (*box((0.09, -0.30, 0.22), (0.12, 0.14, 0.44)), "putih"),
         (*box((-0.09, -0.30, 0.22), (0.12, 0.14, 0.44)), "putih"),
         (*silinder((0.0, 0.0, 0.50), (0.0, 0.02, 1.06), 0.17, 0.14, 8), "putih"),
+        *rambut((0,.02,1.2), .13, "pendek"),
         (*bola((0.0, 0.02, 1.20), 0.13, 6, 3), "kulit_tubuh"),
         (*box((0.0, 0.02, 1.30), (0.25, 0.25, 0.06)), "kuning"),
         (*seg((0.17, 0.0, 1.00), (0.14, -0.30, 0.62), 0.08, 0.08, 0.07, 0.07), "putih"),
@@ -488,6 +516,7 @@ def main():
         perempuan = index % 2 == 0
         parts = bagian_figur(
             BAJU[index % len(BAJU)],
+            gaya=("panjang", "ikat", "sanggul", "pendek")[index % 4],
             selendang="selendang_merah" if perempuan else None,
             mandau=None if perempuan else "mandau",
             lengan=(1, -1) if index % 2 == 0 else (-1, 1),
