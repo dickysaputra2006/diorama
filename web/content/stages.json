@@ -97,5 +97,16 @@
     "cameraOrbit": "30deg 72deg 34m",
     "cameraTarget": "-4m 1.5m -5m",
     "status": "draft"
+  },
+  {
+    "id": "semua",
+    "order": 8,
+    "label": "Semua",
+    "title": "Tampilkan semua hotspot",
+    "hotspots": [],
+    "cameraOrbit": "30deg 63deg 41m",
+    "cameraTarget": "1.3m 0.8m 4.3m",
+    "mobileCameraOrbit": "30deg 63deg 54m",
+    "mobileCameraTarget": "-4.5m 1.1m -1.2m"
   }
 ]

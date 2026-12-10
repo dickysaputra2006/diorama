@@ -3,18 +3,13 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width: 767px)');
 
 export function createStageNav({ container, viewer, filterHotspots, showPanel, hidePanel }) {
-  const all = {
-    id: 'semua',
-    title: 'Tampilkan semua hotspot',
-    cameraOrbit: viewer.getAttribute('camera-orbit'),
-    cameraTarget: viewer.getAttribute('camera-target'),
-  };
   const previous = document.querySelector('#previous-stage');
   const next = document.querySelector('#next-stage');
   const count = document.querySelector('#stage-count');
   const reset = document.querySelector('#reset');
   const timeline = container.parentElement;
   let stages = [];
+  let all;
   let buttons = [];
   let active = -1;
   let cameraRevision = false;
@@ -27,14 +22,15 @@ export function createStageNav({ container, viewer, filterHotspots, showPanel, h
 
   function moveCamera(immediate = false) {
     const stage = stages[active] ?? all;
+    if (!stage) return;
     const orbit = narrow.matches
-      ? stage.cameraOrbit.replace(/([\d.]+)m$/, (_, radius) => `${Math.round(Number(radius) * 1.7)}m`)
+      ? stage.mobileCameraOrbit ?? stage.cameraOrbit.replace(/([\d.]+)m$/, (_, radius) => `${Math.round(Number(radius) * 1.7)}m`)
       : stage.cameraOrbit;
     // Reapply the preset even if user gestures changed only the live camera.
     cameraRevision = !cameraRevision;
     const space = cameraRevision ? ' ' : '';
     viewer.cameraOrbit = orbit + space;
-    const target = stage === all && narrow.matches ? '-4.5m 1.5m -2.5m' : stage.cameraTarget;
+    const target = narrow.matches ? stage.mobileCameraTarget ?? stage.cameraTarget : stage.cameraTarget;
     viewer.cameraTarget = target + space;
     viewer.fieldOfView = '30deg' + space;
     if (immediate || reducedMotion.matches) viewer.jumpCameraToGoal?.();
@@ -57,7 +53,7 @@ export function createStageNav({ container, viewer, filterHotspots, showPanel, h
     previous.disabled = index <= 0 || index > stageCount;
     next.disabled = index === stageCount;
     count.value = index > stageCount ? 'Semua tahapan' : index === 0 ? 'Pendahuluan' : `Tahap ${index} dari ${stageCount}`;
-    filterHotspots(stage.hotspots ?? null);
+    filterHotspots(stage === all ? null : stage.hotspots);
     if (stage === all) hidePanel();
     else showPanel(stage, trigger);
     moveCamera(initial);
@@ -66,12 +62,13 @@ export function createStageNav({ container, viewer, filterHotspots, showPanel, h
   }
 
   function render(list) {
-    stages = [...list].sort((first, second) => first.order - second.order).concat(all);
+    stages = [...list].sort((first, second) => first.order - second.order);
+    all = stages.find(({ id }) => id === 'semua');
     buttons = stages.map((stage, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'stage-nav__button';
-      button.textContent = stage === all ? 'Semua' : LABELS[stage.order];
+      button.textContent = stage === all ? stage.label : LABELS[stage.order];
       button.title = stage.title;
       button.addEventListener('click', () => select(index, button));
       return button;

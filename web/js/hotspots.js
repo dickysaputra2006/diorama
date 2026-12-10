@@ -1,7 +1,50 @@
 const NORMAL_DEFAULT = '0m 1m 0m';
+const MARKER_GAP = 24;
+const MARKER_STEP = 8;
 
 export function createHotspotLayer(viewer, showPanel) {
   const entries = [];
+  let frame = 0;
+
+  function separateMarkers() {
+    frame = 0;
+    if (!viewer.loaded || !viewer.hasAttribute('data-overview')) return;
+    const { theta, phi } = viewer.getCameraOrbit();
+    const direction = [Math.sin(theta) * Math.sin(phi), Math.cos(phi), Math.cos(theta) * Math.sin(phi)];
+    const top = viewer.getBoundingClientRect().top;
+    const points = entries.map((entry) => {
+      const rect = entry.element.getBoundingClientRect();
+      return {
+        entry,
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2 - entry.offset,
+        room: Math.max(0, rect.top - entry.offset - top),
+        depth: entry.position.reduce((sum, coordinate, i) => sum + coordinate * direction[i], 0),
+      };
+    }).sort((first, second) => second.depth - first.depth);
+
+    const placed = [];
+    for (const { entry, x, y, room } of points) {
+      let shift = 0;
+      while (shift + MARKER_STEP <= room &&
+             placed.some((point) => Math.hypot(point.x - x, point.y - y + shift) < MARKER_GAP)) {
+        shift += MARKER_STEP;
+      }
+      if (entry.offset !== -shift) {
+        entry.offset = -shift;
+        entry.element.style.setProperty('--marker-offset', `${entry.offset}px`);
+      }
+      placed.push({ x, y: y - shift });
+    }
+  }
+
+  function queueSeparation() {
+    if (!frame && viewer.hasAttribute('data-overview')) frame = requestAnimationFrame(separateMarkers);
+  }
+
+  viewer.addEventListener('load', queueSeparation);
+  viewer.addEventListener('camera-change', queueSeparation);
+  new ResizeObserver(queueSeparation).observe(viewer);
 
   function hasRequiredData(hotspot) {
     if (hotspot === null || typeof hotspot !== 'object') {
@@ -49,7 +92,8 @@ export function createHotspotLayer(viewer, showPanel) {
         return;
       }
       const element = createButton(hotspot);
-      entries.push({ id: hotspot.id, element });
+      const position = hotspot.position.trim().split(/\s+/).map((value) => Number.parseFloat(value));
+      entries.push({ id: hotspot.id, element, position, offset: 0 });
       fragment.append(element);
     });
     viewer.append(fragment);
@@ -58,9 +102,15 @@ export function createHotspotLayer(viewer, showPanel) {
   function filterByHotspotIds(ids) {
     clearSelection();
     const visible = Array.isArray(ids) ? new Set(ids) : null;
+    viewer.toggleAttribute('data-overview', visible === null);
     entries.forEach((entry) => {
       entry.element.hidden = visible !== null && !visible.has(entry.id);
+      if (visible !== null && entry.offset !== 0) {
+        entry.offset = 0;
+        entry.element.style.removeProperty('--marker-offset');
+      }
     });
+    queueSeparation();
   }
 
   function clearSelection() {
