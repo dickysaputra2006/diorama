@@ -13,8 +13,9 @@ Diorama 3D interaktif Upacara Tiwah (Hindu Kaharingan, Dayak Ngaju) untuk UAS Ke
 
 - Mouse: geser untuk memutar, gulir untuk zoom, klik titik untuk membaca.
 - Keyboard PC: `W`/`S`/`A`/`D` menggeser kamera, `Q`/`E` memutar, `Esc` menutup panel.
-- HP: tombol panah dan tombol putar di kiri bawah, atau sentuh dan geser di kanvas.
-- Bar tahapan: Pendahuluan, 1-7, Semua, dan Sumber & Kredit.
+- HP: ketuk **Kontrol** untuk tombol panah dan putar, atau sentuh dan geser di kanvas.
+- Timeline bawah: Pendahuluan, tujuh tahapan ritual, dan Semua. Gunakan **Sebelumnya** dan **Berikutnya** untuk tur.
+- Bilah atas: **Bantuan**, **Reset kamera** untuk preset tahap aktif, dan **Sumber & Kredit**.
 - Galeri foto asli tersedia di panel hotspot yang punya foto. Untuk membangun ulang dari file sumber lengkap di `references/`, jalankan `powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/bangun_foto.ps1` dari root proyek.
 
 ## Struktur folder
@@ -31,6 +32,8 @@ references/SUMBER_GAMBAR.csv    daftar sumber foto referensi
 ```
 
 ## Kredit
+
+Model 3D, desain, dan kode © 2026 Kelompok 2, Institut Agama Hindu Negeri Tampung Penyang Palangka Raya / Teknologi Informasi.
 
 Model 3D dibuat Kelompok 2 berdasarkan foto referensi; daftar sumber ada di `references/SUMBER_GAMBAR.csv` dan di panel "Sumber & Kredit" pada web. Perangkat lunak: Blender 5.3.1 (GPL) dan model-viewer 4.4.0 (Apache-2.0).
 

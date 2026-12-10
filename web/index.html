@@ -6,58 +6,97 @@
   <title>Diorama Digital 3D Upacara Tiwah</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/panels.css">
   <script type="module" src="./vendor/model-viewer.min.js"></script>
   <script type="module" src="./js/main.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <h1>Diorama Digital Upacara Tiwah</h1>
-    <p class="hint">Geser untuk memutar, gulir untuk memperbesar, klik titik untuk membaca.</p>
-    <p class="hint"><span class="hint__pc">WASD gerak · Q/E putar</span><span class="hint__hp">tombol panah</span></p>
+    <h1>Diorama Upacara Tiwah</h1>
+    <div class="header-actions">
+      <button id="help" class="icon" type="button" aria-label="Bantuan" title="Bantuan">?</button>
+      <button id="reset" class="icon" type="button" aria-label="Reset kamera" title="Reset kamera" disabled>⌂</button>
+      <button id="credits" class="icon" type="button" aria-label="Sumber &amp; Kredit" title="Sumber &amp; Kredit" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M5 3h11l3 3v15H5z M15 3v4h4 M8 11h8 M8 15h8 M8 18h5"/>
+        </svg>
+      </button>
+    </div>
   </header>
 
-  <nav id="stage-nav" class="stage-nav" aria-label="Tahapan ritual"></nav>
+  <main class="workspace">
+    <section class="stage" aria-label="Penampil diorama">
+      <div class="viewer-tools">
+        <button id="control-toggle" type="button" aria-expanded="false" aria-controls="camera-pad">Kontrol</button>
+      </div>
+      <model-viewer
+        id="viewer"
+        class="viewer"
+        src="./models/diorama_tiwah.glb"
+        alt="Diorama arena upacara Tiwah: Sandung, Sapundu, Sangkaraya, dan Balai."
+        camera-controls
+        interaction-prompt="none"
+        environment-image="neutral"
+        tone-mapping="aces"
+        exposure="1.05"
+        shadow-intensity="0.9"
+        shadow-softness="0.6"
+        interpolation-decay="150"
+        camera-target="-6m 1.5m -3m"
+        camera-orbit="30deg 37deg 43m"
+        min-camera-orbit="auto 25deg 16m"
+        max-camera-orbit="auto 88deg 54m"
+        max-field-of-view="30deg">
+        <span slot="progress-bar" hidden></span>
+      </model-viewer>
+      <p class="watermark">© 2026 Kelompok 2 ·Institut Agama Hindu Negeri Tampung Penyang Palangka Raya / Teknologi Informasi</p>
 
-  <main class="stage">
-    <model-viewer
-      id="viewer"
-      class="viewer"
-      src="./models/diorama_tiwah.glb"
-      alt="Diorama arena upacara Tiwah: Sandung, Sapundu, Sangkaraya, dan Balai."
-      camera-controls
-      environment-image="neutral"
-      tone-mapping="aces"
-      exposure="1.05"
-      shadow-intensity="0.9"
-      shadow-softness="0.6"
-      interpolation-decay="150"
-      camera-target="-6m 1.5m -3m"
-      camera-orbit="30deg 37deg 43m"
-      min-camera-orbit="auto auto 16m"
-      max-camera-orbit="auto 37deg 48m"
-      max-field-of-view="30deg"></model-viewer>
+      <div id="loading" class="loading" aria-labelledby="loading-title">
+        <h2 id="loading-title">Diorama Upacara Tiwah</h2>
+        <progress id="model-progress" max="1" aria-label="Kemajuan pemuatan model"></progress>
+        <p id="status" role="status">Memuat model 3D…</p>
+      </div>
+    </section>
 
-    <p id="status" class="status" role="status">Memuat model…</p>
+    <dialog id="panel" class="panel" aria-labelledby="panel-title">
+      <div class="panel__heading">
+        <button id="sheet-handle" type="button" aria-controls="panel-content" aria-expanded="false" aria-label="Perluas panel"></button>
+        <h2 id="panel-title"></h2>
+        <button id="panel-close" class="icon" type="button" aria-label="Tutup panel">×</button>
+      </div>
+      <div id="panel-content" class="panel__content" tabindex="0" role="region" aria-labelledby="panel-title">
+        <section id="galeri" class="galeri" aria-labelledby="galeri-title" hidden>
+          <div class="galeri__header">
+            <h3 id="galeri-title" class="panel__label">Foto asli</h3>
+            <div class="galeri__arrows" hidden>
+              <button type="button" aria-label="Geser foto ke kiri">‹</button>
+              <button type="button" aria-label="Geser foto ke kanan">›</button>
+            </div>
+          </div>
+          <div class="galeri__strip"></div>
+        </section>
+        <div id="panel-body" class="panel__body"></div>
+      </div>
+    </dialog>
   </main>
 
-  <dialog id="panel" class="panel" aria-labelledby="panel-title">
-    <div class="panel__inner">
-      <h2 id="panel-title" class="panel__title"></h2>
-      <section id="galeri" class="galeri" aria-labelledby="galeri-title" hidden>
-        <div class="galeri__header">
-          <h3 id="galeri-title" class="panel__label">Foto asli</h3>
-          <div class="galeri__arrows" hidden>
-            <button type="button" aria-label="Geser foto ke kiri">‹</button>
-            <button type="button" aria-label="Geser foto ke kanan">›</button>
-          </div>
-        </div>
-        <div class="galeri__strip"></div>
-      </section>
-      <div id="panel-body" class="panel__body"></div>
-      <form method="dialog" class="panel__actions">
-        <button class="panel__close" type="submit">Tutup</button>
-      </form>
+  <footer class="tour">
+    <div class="tour-controls" aria-label="Tur berpanduan">
+      <button id="previous-stage" type="button" disabled>‹ Sebelumnya</button>
+      <output id="stage-count">Semua tahapan</output>
+      <button id="next-stage" type="button" disabled>Berikutnya ›</button>
     </div>
+    <nav id="stage-nav" class="stage-nav" aria-label="Tahapan ritual"></nav>
+  </footer>
+
+  <dialog id="onboarding" class="onboarding" aria-labelledby="onboarding-title">
+    <h2 id="onboarding-title">Jelajahi Diorama Tiwah</h2>
+    <ol>
+      <li><strong>Putar &amp; zoom</strong><p>Geser untuk memutar. Cubit atau gulir untuk memperbesar. Gunakan WASD dan Q/E di keyboard, atau buka Kontrol di HP.</p></li>
+      <li><strong>Klik titik</strong><p>Pilih titik pada diorama untuk membaca penjelasan dan melihat foto jika tersedia.</p></li>
+      <li><strong>Pilih tahapan</strong><p>Ketuk nama tahapan di bawah atau ikuti tur dengan Sebelumnya dan Berikutnya.</p></li>
+    </ol>
+    <form method="dialog"><button class="primary" type="submit" autofocus>Mulai</button></form>
   </dialog>
 
   <dialog id="galeri-lightbox" class="lightbox" aria-labelledby="lightbox-title">

@@ -112,26 +112,33 @@ export function createControls(viewer, container) {
     });
     button.addEventListener('pointerup', () => release(action));
     button.addEventListener('pointercancel', () => release(action));
+    button.addEventListener('lostpointercapture', () => release(action));
+    button.addEventListener('click', (event) => {
+      if (event.detail !== 0 || paused || held.size > 0) return;
+      held.add(action);
+      apply(0.15);
+      held.delete(action);
+      goal = null;
+    });
     button.addEventListener('contextmenu', (event) => event.preventDefault());
     return button;
   }
 
   const pad = document.createElement('div');
+  const toggle = document.querySelector('#control-toggle');
+  pad.id = 'camera-pad';
   pad.className = 'pad';
+  pad.hidden = true;
   pad.setAttribute('role', 'group');
   pad.setAttribute('aria-label', 'Kontrol kamera');
-  const arrows = document.createElement('div');
-  arrows.className = 'pad__arah';
-  PAD_ACTIONS.forEach((item) => {
-    arrows.append(createButton(item.action, item.glyph, item.label));
+  [...PAD_ACTIONS, ...TURN_ACTIONS].forEach((item) => {
+    pad.append(createButton(item.action, item.glyph, item.label));
   });
-  const turns = document.createElement('div');
-  turns.className = 'pad__putar';
-  TURN_ACTIONS.forEach((item) => {
-    turns.append(createButton(item.action, item.glyph, item.label));
-  });
-  pad.append(arrows, turns);
   container.append(pad);
+  toggle.addEventListener('click', () => {
+    pad.hidden = !pad.hidden;
+    toggle.setAttribute('aria-expanded', String(!pad.hidden));
+  });
 
   document.addEventListener('keydown', (event) => {
     const action = KEY_ACTIONS[event.code];

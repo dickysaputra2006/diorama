@@ -1,73 +1,85 @@
-const SEMUA_ID = 'semua';
-const SEMUA_LABEL = 'Semua';
-const SEMUA_TITLE = 'Tampilkan semua hotspot';
+const LABELS = ['Pendahuluan', 'Persiapan', 'Pembukaan', 'Sarana Sakral', 'Tulang', 'Manganjan', 'Sandung', 'Penutupan'];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const narrow = matchMedia('(max-width: 767px)');
 
-export function createStageNav({ container, viewer, filterHotspots, showPanel, hidePanel, toOrbit }) {
-  const stages = new Map();
-  const buttons = new Map();
-  const defaultOrbit = viewer.getAttribute('camera-orbit');
-  const defaultTarget = viewer.getAttribute('camera-target');
+export function createStageNav({ container, viewer, filterHotspots, showPanel, hidePanel }) {
+  const all = {
+    id: 'semua',
+    title: 'Tampilkan semua hotspot',
+    cameraOrbit: viewer.getAttribute('camera-orbit'),
+    cameraTarget: viewer.getAttribute('camera-target'),
+  };
+  const previous = document.querySelector('#previous-stage');
+  const next = document.querySelector('#next-stage');
+  const count = document.querySelector('#stage-count');
+  const reset = document.querySelector('#reset');
+  let stages = [];
+  let buttons = [];
+  let active = -1;
+  let cameraRevision = false;
 
-  function setPressed(activeId) {
-    buttons.forEach((button, id) => {
-      button.setAttribute('aria-pressed', id === activeId ? 'true' : 'false');
+  function moveCamera(immediate = false) {
+    const stage = stages[active] ?? all;
+    const orbit = narrow.matches
+      ? stage.cameraOrbit.replace(/([\d.]+)m$/, (_, radius) => `${Math.round(Number(radius) * 1.7)}m`)
+      : stage.cameraOrbit;
+    // Reapply the preset even if user gestures changed only the live camera.
+    cameraRevision = !cameraRevision;
+    const space = cameraRevision ? ' ' : '';
+    viewer.cameraOrbit = orbit + space;
+    const target = stage === all && narrow.matches ? '-4.5m 1.5m -2.5m' : stage.cameraTarget;
+    viewer.cameraTarget = target + space;
+    viewer.fieldOfView = '30deg' + space;
+    if (immediate || reducedMotion.matches) viewer.jumpCameraToGoal?.();
+  }
+
+  function centerChip(button, smooth) {
+    const area = container.getBoundingClientRect();
+    const chip = button.getBoundingClientRect();
+    container.scrollBy({
+      left: (chip.left + chip.right - area.left - area.right) / 2,
+      behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant',
     });
   }
 
-  function moveCamera(orbit, target) {
-    viewer.setAttribute('camera-orbit', toOrbit(orbit));
-    viewer.setAttribute('camera-target', target);
-  }
-
-  function addButton(id, label, title) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'stage-nav__button';
-    button.textContent = label;
-    button.title = title;
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => select(id));
-    container.append(button);
-    buttons.set(id, button);
-  }
-
-  function selectAll() {
-    setPressed(SEMUA_ID);
-    filterHotspots(null);
-    moveCamera(defaultOrbit, defaultTarget);
-    hidePanel();
-  }
-
-  function select(id) {
-    if (id === SEMUA_ID) {
-      selectAll();
-      return;
-    }
-    const stage = stages.get(id);
-    if (stage === undefined) {
-      return;
-    }
-    setPressed(id);
-    filterHotspots(stage.hotspots);
-    moveCamera(stage.cameraOrbit, stage.cameraTarget);
-    showPanel({
-      title: stage.title,
-      summary: stage.summary,
-      filosofi: stage.filosofi,
-      points: stage.points,
-    });
+  function select(index, trigger, initial = false) {
+    active = index;
+    const stage = stages[index];
+    const stageCount = stages.length - 2;
+    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    previous.disabled = index <= 0 || index > stageCount;
+    next.disabled = index === stageCount;
+    count.value = index > stageCount ? 'Semua tahapan' : index === 0 ? 'Pendahuluan' : `Tahap ${index} dari ${stageCount}`;
+    filterHotspots(stage.hotspots ?? null);
+    if (stage === all) hidePanel();
+    else showPanel(stage, trigger);
+    moveCamera(initial);
+    centerChip(buttons[index], !initial);
   }
 
   function render(list) {
-    [...list]
-      .sort((first, second) => (first.order ?? 0) - (second.order ?? 0))
-      .forEach((stage) => {
-        stages.set(stage.id, stage);
-        addButton(stage.id, stage.label || stage.title, stage.title);
-      });
-    addButton(SEMUA_ID, SEMUA_LABEL, SEMUA_TITLE);
-    setPressed(SEMUA_ID);
+    stages = [...list].sort((first, second) => first.order - second.order).concat(all);
+    buttons = stages.map((stage, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'stage-nav__button';
+      button.textContent = stage === all ? 'Semua' : LABELS[stage.order];
+      button.title = stage.title;
+      button.addEventListener('click', () => select(index, button));
+      return button;
+    });
+    container.replaceChildren(...buttons);
+    reset.disabled = false;
+    select(stages.length - 1, null, true);
   }
 
-  return { render, selectAll };
+  previous.addEventListener('click', () => select(active - 1, previous));
+  next.addEventListener('click', () => select(active === stages.length - 1 ? 0 : active + 1, next));
+  reset.addEventListener('click', () => moveCamera(true));
+  narrow.addEventListener('change', () => {
+    moveCamera(true);
+    if (buttons[active]) centerChip(buttons[active], false);
+  });
+
+  return { render };
 }

@@ -16,6 +16,10 @@ EXPORT_COLLECTIONS = ("01_ENV", "02_SARANA", "03_PERLENGKAPAN")
 OUTPUT_RELATIVE = Path("web") / "models" / "diorama_tiwah.glb"
 MAX_TRIANGLES = 20_000
 MAX_BYTES = 2_000_000
+COPYRIGHT = (
+    "Model 3D, desain, dan kode © 2026 Kelompok 2, "
+    "Institut Agama Hindu Negeri Tampung Penyang Palangka Raya / Teknologi Informasi"
+)
 
 
 def fail(message):
@@ -75,6 +79,7 @@ def export(objects, destination):
         filepath=str(destination),
         check_existing=False,
         export_format="GLB",
+        export_copyright=COPYRIGHT,
         use_selection=True,
         use_active_collection=False,
         export_apply=True,

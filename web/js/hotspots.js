@@ -19,7 +19,15 @@ export function createHotspotLayer(viewer, showPanel) {
     button.dataset.position = hotspot.position;
     button.dataset.normal = hotspot.normal || NORMAL_DEFAULT;
     button.setAttribute('aria-label', hotspot.title);
+    button.setAttribute('aria-pressed', 'false');
+    const label = document.createElement('span');
+    label.className = 'hotspot__label';
+    label.textContent = hotspot.title;
+    label.setAttribute('aria-hidden', 'true');
+    button.append(label);
     button.addEventListener('click', () => {
+      clearSelection();
+      button.setAttribute('aria-pressed', 'true');
       showPanel({
         hotspotId: hotspot.id,
         title: hotspot.title,
@@ -27,7 +35,7 @@ export function createHotspotLayer(viewer, showPanel) {
         jenis: hotspot.jenis,
         catatan: hotspot.catatan,
         source: hotspot.source,
-      });
+      }, button);
     });
     return button;
   }
@@ -48,11 +56,16 @@ export function createHotspotLayer(viewer, showPanel) {
   }
 
   function filterByHotspotIds(ids) {
+    clearSelection();
     const visible = Array.isArray(ids) ? new Set(ids) : null;
     entries.forEach((entry) => {
       entry.element.hidden = visible !== null && !visible.has(entry.id);
     });
   }
 
-  return { render, filterByHotspotIds };
+  function clearSelection() {
+    entries.forEach(({ element }) => element.setAttribute('aria-pressed', 'false'));
+  }
+
+  return { render, filterByHotspotIds, clearSelection };
 }
