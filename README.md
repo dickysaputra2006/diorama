@@ -13,17 +13,18 @@ Diorama 3D interaktif Upacara Tiwah (Hindu Kaharingan, Dayak Ngaju) untuk UAS Ke
 
 - Mouse: geser untuk memutar, gulir untuk zoom, klik titik untuk membaca.
 - Keyboard PC: `W`/`S`/`A`/`D` menggeser kamera, `Q`/`E` memutar, `Esc` menutup panel.
+- Panel titik tetap terbuka saat kamera digerakkan. **Kembali ke posisi sebelumnya** menutupnya dan memulihkan kamera.
 - HP: ketuk **Kontrol** untuk tombol panah dan putar, atau sentuh dan geser di kanvas.
 - Timeline bawah: Pendahuluan, tujuh tahapan ritual, dan Semua. Gunakan **Sebelumnya** dan **Berikutnya** untuk tur.
-- Bilah atas: **Bantuan**, **Reset kamera** untuk preset tahap aktif, dan **Sumber & Kredit**.
+- Bilah atas: **Bantuan** untuk mengulang tutorial, **Reset tampilan** untuk preset tahap aktif, dan **Sumber & Kredit**.
 - Galeri foto asli tersedia di panel hotspot yang punya foto. Untuk membangun ulang dari file sumber lengkap di `references/`, jalankan `powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/bangun_foto.ps1` dari root proyek.
 
 ## Struktur folder
 
 ```
-web/index.html, css/style.css   halaman dan gaya
-web/js/                         main.js, hotspots.js, stages.js, kontrol.js
-web/content/                    hotspots.json, stages.json, credits.json
+web/index.html, css/            halaman dan gaya
+web/js/                         main.js, hotspots.js, stages.js, kamera.js, kontrol.js, panel.js, galeri.js, tutorial.js
+web/content/                    hotspots.json, stages.json, credits.json, foto.json, tutorial.json
 web/models/diorama_tiwah.glb    model 3D
 web/vendor/                     model-viewer.min.js + lisensi
 jalankan.bat, serve.ps1         server lokal

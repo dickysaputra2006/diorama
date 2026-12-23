@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diorama Digital 3D Upacara Tiwah</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./css/style.css?v=20261210.5">
-  <link rel="stylesheet" href="./css/tour.css?v=20261210.5">
-  <link rel="stylesheet" href="./css/panels.css?v=20261210.5">
-  <script type="module" src="./vendor/model-viewer.min.js?v=20261210.5"></script>
-  <script type="module" src="./js/main.js?v=20261210.5"></script>
+  <link rel="stylesheet" href="./css/style.css?v=20261223.1">
+  <link rel="stylesheet" href="./css/tour.css?v=20261223.1">
+  <link rel="stylesheet" href="./css/panels.css?v=20261223.1">
+  <link rel="stylesheet" href="./css/tutorial.css?v=20261223.1">
+  <script type="module" src="./vendor/model-viewer.min.js?v=20261223.1"></script>
+  <script type="module" src="./js/main.js?v=20261223.1"></script>
 </head>
 <body>
   <header class="site-header">
     <h1>Diorama Upacara Tiwah</h1>
     <div class="header-actions">
-      <button id="help" class="icon" type="button" aria-label="Bantuan" title="Bantuan">
+      <button id="help" class="icon" type="button" aria-label="Bantuan" title="Bantuan" disabled>
         <span aria-hidden="true">?</span><span class="header-actions__label">Bantuan</span>
       </button>
       <button id="reset" class="icon" type="button" aria-label="Reset tampilan" title="Reset tampilan" disabled>
@@ -38,7 +39,7 @@
       <model-viewer
         id="viewer"
         class="viewer"
-        src="./models/diorama_tiwah.glb?v=20261210.5"
+        src="./models/diorama_tiwah.glb?v=20261223.1"
         alt="Diorama arena upacara Tiwah: Sandung, Sapundu, Sangkaraya, dan Balai."
         camera-controls
         interaction-prompt="none"
@@ -73,6 +74,7 @@
         <h2 id="panel-title"></h2>
         <button id="panel-close" class="icon" type="button" aria-label="Tutup panel">×</button>
       </div>
+      <button id="panel-back" class="panel__back" type="button" hidden>‹ Kembali ke posisi sebelumnya</button>
       <div id="panel-content" class="panel__content" tabindex="0" role="region" aria-labelledby="panel-title">
         <section id="galeri" class="galeri" aria-labelledby="galeri-title" hidden>
           <div class="galeri__header">
@@ -100,14 +102,25 @@
     </div>
   </footer>
 
-  <dialog id="onboarding" class="onboarding" aria-labelledby="onboarding-title">
-    <h2 id="onboarding-title">Jelajahi Diorama Tiwah</h2>
-    <ol>
-      <li><strong>Putar &amp; zoom</strong><p>Geser untuk memutar. Cubit atau gulir untuk memperbesar. Gunakan WASD dan Q/E di keyboard, atau buka Kontrol di HP.</p></li>
-      <li><strong>Klik titik</strong><p>Pilih titik pada diorama untuk membaca penjelasan dan melihat foto jika tersedia.</p></li>
-      <li><strong>Pilih tahapan</strong><p>Ketuk nama tahapan di bawah atau ikuti tur dengan Sebelumnya dan Berikutnya.</p></li>
-    </ol>
-    <form method="dialog"><button class="primary" type="submit" autofocus>Mulai</button></form>
+  <dialog id="tutorial" class="tutorial" aria-labelledby="tutorial-title" aria-describedby="tutorial-text">
+    <div class="tutorial__spot"></div>
+    <div class="tutorial__finger" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 12.5V3.6a1.6 1.6 0 0 1 3.2 0v5.6l5.6 1.1a2.3 2.3 0 0 1 1.8 2.6l-.7 5a4.4 4.4 0 0 1-4.4 3.8h-2.2a4.4 4.4 0 0 1-3.5-1.7l-4-5.3a1.6 1.6 0 0 1 2.3-2.2z"/>
+      </svg>
+    </div>
+    <div class="tutorial__card">
+      <div class="tutorial__heading">
+        <h2 id="tutorial-title"></h2>
+        <p class="tutorial__count"></p>
+      </div>
+      <p id="tutorial-text" class="tutorial__text" aria-live="polite"></p>
+      <div class="tutorial__actions">
+        <button class="tutorial__skip" type="button"></button>
+        <button class="tutorial__back" type="button"></button>
+        <button class="tutorial__next primary" type="button"></button>
+      </div>
+    </div>
   </dialog>
 
   <dialog id="galeri-lightbox" class="lightbox" aria-labelledby="lightbox-title">

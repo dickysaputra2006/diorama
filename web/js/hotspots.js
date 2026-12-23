@@ -48,7 +48,11 @@ export function createHotspotLayer(viewer, panel, showPanel) {
   }
 
   function queueSeparation() {
-    if (!frame) frame = requestAnimationFrame(separateMarkers);
+    if (frame) return;
+    // camera-change datang sebelum model-viewer memindahkan titik, jadi ukur satu frame kemudian.
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(separateMarkers);
+    });
   }
 
   viewer.addEventListener('load', queueSeparation);

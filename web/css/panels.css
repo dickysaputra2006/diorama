@@ -23,7 +23,7 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
   overflow: hidden;
 }
 
-.panel[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.panel[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
 .panel[data-position="peek"] { height: auto; }
 .panel__heading {
   position: relative;
@@ -52,7 +52,10 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
   inset: 4px 52px 4px 4px;
 }
 
+.panel__back { margin: 0 var(--inset) 4px; border-color: var(--gold); color: var(--gold); }
+
 .panel__content {
+  grid-row: 3;
   min-height: 0;
   padding: 8px var(--inset) var(--inset);
   overflow-y: auto;
@@ -128,13 +131,12 @@ dialog::backdrop { background: rgb(28 23 20 / 78%); }
 .lightbox__actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--gap); margin-top: 8px; }
 .lightbox__source { display: inline-flex; align-items: center; color: var(--gold); }
 
-.onboarding { width: min(440px, calc(100% - 24px)); padding: clamp(16px, 4vw, 28px); }
-.onboarding h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.55rem); }
-.onboarding ol { margin: 16px 0; padding-left: 1.35rem; }
-.onboarding li + li { margin-top: 12px; }
-.onboarding li::marker { color: var(--gold); font-weight: 700; }
-.onboarding p { margin: 2px 0 0; color: var(--muted); }
-.onboarding .primary { width: 100%; }
+/* HP lanskap: tombol kembali sebaris dengan judul supaya isi panel tetap terbaca. */
+@media (width <= 768px) and (height <= 480px) {
+  .panel[open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; }
+  .panel__back { grid-area: 1 / 2; margin: 4px 4px 4px 0; }
+  .panel__content { grid-area: 2 / 1 / auto / span 2; }
+}
 
 @media (width > 768px) {
   .panel { position: relative; inset: auto; width: var(--panel-width); height: 100%; border-radius: var(--radius); }

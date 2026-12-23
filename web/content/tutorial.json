@@ -1,0 +1,51 @@
+{
+  "tombol": {
+    "lanjut": "Lanjut",
+    "kembali": "Kembali",
+    "lewati": "Lewati",
+    "selesai": "Mulai jelajah"
+  },
+  "langkah": [
+    {
+      "id": "kamera",
+      "judul": "Putar dan perbesar",
+      "hp": "Geser satu jari untuk memutar diorama. Cubit dengan dua jari untuk memperbesar atau memperkecil.",
+      "pc": "Tahan dan geser mouse untuk memutar, gulir untuk zoom. Di keyboard, WASD menggeser kamera dan Q/E memutarnya."
+    },
+    {
+      "id": "kontrol",
+      "judul": "Tombol Kontrol",
+      "hp": "Ketuk Kontrol untuk menampilkan tombol panah dan tombol putar kamera."
+    },
+    {
+      "id": "tahapan",
+      "judul": "Pilih tahapan",
+      "hp": "Ketuk Berikutnya atau Sebelumnya untuk mengikuti tur, atau langsung pilih nama tahap di bawahnya.",
+      "pc": "Klik Berikutnya atau Sebelumnya untuk mengikuti tur, atau langsung pilih nama tahap di bawahnya."
+    },
+    {
+      "id": "panel-tahap",
+      "judul": "Baca penjelasan tahap",
+      "hp": "Penjelasan tahap terbuka lebih dulu. Ketuk Kecilkan untuk melihat titik-titik tahap itu di diorama.",
+      "pc": "Penjelasan tahap terbuka di panel samping. Titik-titik tahap itu terlihat di diorama. Tutup panel dengan × jika ingin tampilan lebih luas."
+    },
+    {
+      "id": "titik",
+      "judul": "Buka sebuah titik",
+      "hp": "Ketuk titik merah. Kamera mendekat ke objeknya dan penjelasannya terbuka.",
+      "pc": "Klik titik merah. Kamera mendekat ke objeknya dan penjelasannya terbuka."
+    },
+    {
+      "id": "panel-titik",
+      "judul": "Lihat dari segala sisi",
+      "hp": "Kamera tetap bisa diputar dan digeser selama panel ini terbuka. Ketuk Kembali ke posisi sebelumnya untuk menutup panel dan memulihkan kamera.",
+      "pc": "Kamera tetap bisa diputar dan digeser selama panel ini terbuka. Klik Kembali ke posisi sebelumnya untuk menutup panel dan memulihkan kamera."
+    },
+    {
+      "id": "bantuan",
+      "judul": "Butuh petunjuk lagi?",
+      "hp": "Ketuk tombol Bantuan (?) kapan saja untuk mengulang tutorial ini.",
+      "pc": "Klik tombol Bantuan (?) kapan saja untuk mengulang tutorial ini."
+    }
+  ]
+}

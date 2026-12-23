@@ -1,0 +1,73 @@
+.tutorial {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.tutorial::backdrop { background: transparent; }
+
+.tutorial__spot {
+  position: fixed;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 200vmax rgb(0 0 0 / 58%);
+  pointer-events: none;
+}
+
+.tutorial__card {
+  position: fixed;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+}
+
+.tutorial__heading { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gap); }
+.tutorial__heading h2 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
+.tutorial__count { margin: 0; color: var(--gold); font-weight: 700; }
+.tutorial__text { margin: 8px 0 14px; }
+.tutorial__actions { display: flex; gap: var(--gap); }
+.tutorial__skip { margin-right: auto; border-color: transparent; background: transparent; }
+
+/* Ujung jari berada di titik (left, top) elemen ini. */
+.tutorial__finger { position: fixed; z-index: 1; width: 0; height: 0; pointer-events: none; }
+.tutorial__finger[data-arah="kanan"] { transform: rotate(90deg); }
+.tutorial__finger[data-arah="bawah"] { transform: rotate(180deg); }
+.tutorial__finger svg {
+  position: absolute;
+  left: -23px;
+  top: -5px;
+  width: 52px;
+  height: 52px;
+  fill: var(--text);
+  stroke: var(--background);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 50%));
+}
+
+@keyframes ketuk {
+  50% { transform: translateY(9px) scale(0.94); }
+}
+
+@keyframes geser {
+  0%, 100% { transform: translateX(-56px); }
+  50% { transform: translateX(56px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tutorial__finger[data-gerak="ketuk"] svg { animation: ketuk 1.1s ease-in-out infinite; }
+  .tutorial__finger[data-gerak="geser"] svg { animation: geser 2.6s ease-in-out infinite; }
+}

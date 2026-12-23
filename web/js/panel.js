@@ -87,6 +87,7 @@ export function createPanel({ gallery, modalOpen, mobile, onClose }) {
   const contentRegion = document.querySelector('#panel-content');
   const body = document.querySelector('#panel-body');
   const handle = document.querySelector('#sheet-handle');
+  const back = document.querySelector('#panel-back');
   let trigger = null;
   let drag = null;
   let ignoreClick = false;
@@ -104,7 +105,8 @@ export function createPanel({ gallery, modalOpen, mobile, onClose }) {
     title.textContent = content.title;
     body.replaceChildren(...buildBody(content));
     gallery.render(content.photos);
-    position(mobile.matches && !content.photos && !content.hotspotId && !content.groups ? 'peek' : 'expanded');
+    back.hidden = !content.hotspotId;
+    position('expanded');
     if (!panel.open) panel.show();
     contentRegion.scrollTop = 0;
     trigger?.focus({ preventScroll: true });
@@ -137,19 +139,15 @@ export function createPanel({ gallery, modalOpen, mobile, onClose }) {
     setTimeout(() => { ignoreClick = false; }, 0);
     if (distance < 0) position('expanded');
     else if (panel.dataset.position === 'expanded') position('peek');
-    else hide(true);
+    else if (back.hidden) hide(true);
   });
 
   document.querySelector('#panel-close').addEventListener('click', () => hide(true));
+  back.addEventListener('click', () => hide(true));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !modalOpen()) hide(true);
   });
-  document.addEventListener('pointerdown', (event) => {
-    if (!modalOpen() && !event.target.closest('#panel, .hotspot, .header-actions, .tour, .viewer-tools')) {
-      hide(panel.contains(document.activeElement));
-    }
-  });
   mobile.addEventListener('change', () => position('expanded'));
 
-  return { show, hide };
+  return { show, hide, minimize: () => position('peek') };
 }
