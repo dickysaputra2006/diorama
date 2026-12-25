@@ -98,6 +98,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   height: 100%;
   background: linear-gradient(to bottom, #bfd9ee, #f4efe6 55%);
   --poster-color: transparent;
+  transition: transform var(--motion);
 }
 
 .viewer:focus-visible { outline-offset: -3px; }

@@ -1,10 +1,10 @@
-import { createGallery } from './galeri.js?v=20261225.1';
-import { createHotspotLayer } from './hotspots.js?v=20261225.1';
-import { createCamera } from './kamera.js?v=20261225.1';
-import { createControls } from './kontrol.js?v=20261225.1';
-import { createPanel } from './panel.js?v=20261225.1';
-import { createStageNav } from './stages.js?v=20261225.1';
-import { createTutorial } from './tutorial.js?v=20261225.1';
+import { createGallery } from './galeri.js?v=20261225.2';
+import { createHotspotLayer } from './hotspots.js?v=20261225.2';
+import { createCamera } from './kamera.js?v=20261225.2';
+import { createControls } from './kontrol.js?v=20261225.2';
+import { createPanel } from './panel.js?v=20261225.2';
+import { createStageNav } from './stages.js?v=20261225.2';
+import { createTutorial } from './tutorial.js?v=20261225.2';
 
 const mobile = matchMedia('(max-width: 768px)');
 const assetVersion = new URL(import.meta.url).search;

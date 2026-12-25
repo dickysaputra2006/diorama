@@ -12,7 +12,7 @@ export function createHotspotLayer(viewer, panel, showPanel) {
     if (!viewer.loaded) return;
     const { theta, phi } = viewer.getCameraOrbit();
     const direction = [Math.sin(theta) * Math.sin(phi), Math.cos(phi), Math.cos(theta) * Math.sin(phi)];
-    const top = viewer.getBoundingClientRect().top;
+    const top = viewer.parentElement.getBoundingClientRect().top;
     const sheet = panel.open ? panel.getBoundingClientRect() : null;
     const points = entries.filter(({ element }) => !element.hidden).map((entry) => {
       const rect = entry.element.getBoundingClientRect();
@@ -57,6 +57,7 @@ export function createHotspotLayer(viewer, panel, showPanel) {
 
   viewer.addEventListener('load', queueSeparation);
   viewer.addEventListener('camera-change', queueSeparation);
+  viewer.addEventListener('transitionend', queueSeparation);
   const observer = new ResizeObserver(queueSeparation);
   observer.observe(viewer);
   observer.observe(panel);
