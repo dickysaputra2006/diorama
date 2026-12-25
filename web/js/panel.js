@@ -16,6 +16,16 @@ function list(items) {
   return element;
 }
 
+function groupBy(items, keyOf) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = keyOf(item);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  return groups;
+}
+
 function buildReferences(references) {
   if (!Array.isArray(references)) {
     return [paragraph('panel__text', 'Daftar foto referensi gagal dimuat.')];
@@ -32,12 +42,12 @@ function buildReferences(references) {
   summary.textContent = `Lihat daftar foto referensi (${references.length})`;
   details.append(summary);
 
-  for (const [objek, photos] of Map.groupBy(references, ({ objek }) => objek)) {
+  for (const [objek, photos] of groupBy(references, ({ objek }) => objek)) {
     const heading = document.createElement('h3');
     heading.className = 'panel__label';
     heading.textContent = objek;
     const items = list([]);
-    const rows = Map.groupBy(photos, ({ pembuat, situs, lisensi }) =>
+    const rows = groupBy(photos, ({ pembuat, situs, lisensi }) =>
       JSON.stringify([pembuat, situs, lisensi]));
 
     for (const sources of rows.values()) {
@@ -83,6 +93,7 @@ function buildBody(content) {
 
 export function createPanel({ gallery, modalOpen, mobile, onClose }) {
   const panel = document.querySelector('#panel');
+  const workspace = panel.parentElement;
   const title = document.querySelector('#panel-title');
   const contentRegion = document.querySelector('#panel-content');
   const body = document.querySelector('#panel-body');
@@ -108,6 +119,7 @@ export function createPanel({ gallery, modalOpen, mobile, onClose }) {
     back.hidden = !content.hotspotId;
     position('expanded');
     if (!panel.open) panel.show();
+    workspace.toggleAttribute('data-panel-open', true);
     contentRegion.scrollTop = 0;
     trigger?.focus({ preventScroll: true });
   }
@@ -115,6 +127,7 @@ export function createPanel({ gallery, modalOpen, mobile, onClose }) {
   function hide(restoreFocus = false) {
     if (!panel.open) return;
     panel.close();
+    workspace.toggleAttribute('data-panel-open', false);
     if (restoreFocus) trigger?.focus({ preventScroll: true });
     trigger = null;
     onClose();

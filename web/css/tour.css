@@ -43,6 +43,6 @@
 .timeline::after { right: 0; background: linear-gradient(to left, var(--background), transparent); }
 .timeline[data-fade-left]::before, .timeline[data-fade-right]::after { opacity: 1; }
 
-@media (width > 768px) {
+@media (min-width: 768.02px) {
   .stage-nav { justify-content: safe center; }
 }

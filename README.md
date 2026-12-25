@@ -26,6 +26,7 @@ web/index.html, css/            halaman dan gaya
 web/js/                         main.js, hotspots.js, stages.js, kamera.js, kontrol.js, panel.js, galeri.js, tutorial.js
 web/content/                    hotspots.json, stages.json, credits.json, foto.json, tutorial.json
 web/models/diorama_tiwah.glb    model 3D
+web/versi.json                  versi kode; naikkan bersama versi di index.html dan main.js setiap rilis
 web/vendor/                     model-viewer.min.js + lisensi
 jalankan.bat, serve.ps1         server lokal
 blender/                        diorama_tiwah.blend + scripts/build_*.py
